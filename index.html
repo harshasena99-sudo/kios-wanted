@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kasir & Rekap Kios Pulsa / Transfer</title>
+    <title>Rekap Transaksi Pulsa / Transfer</title>
     <!-- Meta PWA agar bisa diinstal di Android -->
     <meta name="theme-color" content="#2563eb">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Kasir Kios">
+    <meta name="apple-mobile-web-app-title" content="Rekap Transaksi">
     <link rel="manifest" href="manifest.json">
     <!-- Tailwind CSS untuk styling modern dan responsif -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -23,7 +23,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-20 sm:pb-0">
 
     <!-- Header -->
     <header class="bg-blue-600 text-white shadow-md sticky top-0 z-30">
@@ -33,7 +33,7 @@
                     <i class="fa-solid fa-cash-register text-xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold leading-tight">Kasir & Rekap Kios</h1>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">Rekap Transaksi</h1>
                     <p class="text-xs text-blue-100">Jasa Transfer, Pulsa & Paket Data</p>
                 </div>
             </div>
@@ -61,19 +61,6 @@
 
     <!-- Konten Utama -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-        <!-- Navigasi Tab -->
-        <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-100 w-fit">
-            <button id="tab-btn-tx" onclick="switchTab('tx')" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-blue-600 text-white shadow-sm">
-                <i class="fa-solid fa-cash-register"></i> Rekap Transaksi
-            </button>
-            <button id="tab-btn-stock" onclick="switchTab('stock')" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 hover:bg-slate-100">
-                <i class="fa-solid fa-boxes-stacked"></i> Stok Barang
-            </button>
-            <button id="tab-btn-debt" onclick="switchTab('debt')" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 hover:bg-slate-100">
-                <i class="fa-solid fa-book"></i> Catatan Hutang
-            </button>
-        </div>
 
         <!-- TAB 1: REKAP TRANSAKSI -->
         <div id="tab-content-tx" class="space-y-6">
@@ -103,7 +90,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
             <!-- Form Input Transaksi (Kiri - 4 Kolom di Desktop) -->
-            <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
+            <section id="tx-form-section" class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6 scroll-mt-20">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
                         <i class="fa-solid fa-circle-plus text-blue-600"></i>
@@ -435,10 +422,38 @@
         </div>
     </main>
 
+    <!-- Bottom Navigation Bar (Khusus Mobile / HP) -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40 sm:hidden">
+        <div class="flex justify-around items-center h-16 px-1">
+            <button id="bnav-btn-tx" onclick="switchTab('tx')" class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-blue-600 font-semibold transition">
+                <i class="fa-solid fa-cash-register text-lg"></i>
+                <span class="text-[10px]">Transaksi</span>
+            </button>
+            <button id="bnav-btn-stock" onclick="switchTab('stock')" class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+                <i class="fa-solid fa-boxes-stacked text-lg"></i>
+                <span class="text-[10px]">Stok</span>
+            </button>
+            <button id="bnav-btn-add" onclick="goToRecordTransaction()" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 transition">
+                <div class="bg-blue-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-md -mt-4 border-4 border-white">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                </div>
+                <span class="text-[10px] font-semibold">Catat</span>
+            </button>
+            <button id="bnav-btn-debt" onclick="switchTab('debt')" class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+                <i class="fa-solid fa-book text-lg"></i>
+                <span class="text-[10px]">Hutang</span>
+            </button>
+            <button onclick="openSettingsModal()" class="admin-only flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+                <i class="fa-solid fa-gear text-lg"></i>
+                <span class="text-[10px]">Pengaturan</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
-            <p>&copy; 2026 Kasir & Rekap Kios. Semua hak dilindungi.</p>
+            <p>&copy; 2026 Rekap Transaksi. Semua hak dilindungi.</p>
             <p class="flex items-center gap-1.5">
                 <i class="fa-solid fa-shield-halved text-emerald-500"></i>
                 Data tersinkronisasi aman dengan Cloud Firebase Anda.
@@ -537,7 +552,7 @@
     </div>
 
     <!-- Notifikasi Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast" class="fixed bottom-20 sm:bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div id="toast-content" class="bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
             <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
             <span id="toast-message">Berhasil!</span>
@@ -877,9 +892,16 @@
                     renderStocks();
                 }
 
+                // Ambil waktu saat ini (Jam:Menit:Detik)
+                const now = new Date();
+                const time = [now.getHours(), now.getMinutes(), now.getSeconds()]
+                    .map(n => String(n).padStart(2, '0'))
+                    .join(':');
+
                 transactions.unshift({
                     id: 'tx_' + Date.now(),
                     date,
+                    time,
                     category,
                     cost,
                     sell,
@@ -999,7 +1021,10 @@
                     const isPaid = tx.payment !== 'Belum Lunas';
 
                     tr.innerHTML = `
-                        <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${tx.date}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">
+                            <div>${tx.date}</div>
+                            ${tx.time ? `<div class="text-[11px] text-slate-400 font-mono">${tx.time}</div>` : ''}
+                        </td>
                         <td class="py-3 px-4 text-xs font-semibold text-slate-800">${escapeHtml(tx.category)}</td>
                         <td class="py-3 px-4 text-right text-xs text-slate-600 whitespace-nowrap">${formatRupiah(tx.cost)}</td>
                         <td class="py-3 px-4 text-right text-xs font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(tx.sell)}</td>
@@ -1310,18 +1335,36 @@
             const tabs = ['tx', 'stock', 'debt'];
             tabs.forEach(t => {
                 const content = document.getElementById('tab-content-' + t);
-                const btn = document.getElementById('tab-btn-' + t);
-                if (!content || !btn) return;
+                const bnavBtn = document.getElementById('bnav-btn-' + t);
+                if (!content) return;
                 if (t === tab) {
                     content.classList.remove('hidden');
-                    btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
-                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                    if (bnavBtn) {
+                        bnavBtn.classList.add('text-blue-600', 'font-semibold');
+                        bnavBtn.classList.remove('text-slate-500');
+                    }
                 } else {
                     content.classList.add('hidden');
-                    btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
-                    btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+                    if (bnavBtn) {
+                        bnavBtn.classList.remove('text-blue-600', 'font-semibold');
+                        bnavBtn.classList.add('text-slate-500');
+                    }
                 }
             });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Langsung menuju form Catat Transaksi
+        window.goToRecordTransaction = function() {
+            switchTab('tx');
+            setTimeout(() => {
+                const formSection = document.getElementById('tx-form-section');
+                if (formSection) {
+                    formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                const costInput = document.getElementById('tx-cost');
+                if (costInput) costInput.focus({ preventScroll: true });
+            }, 50);
         };
 
         // Modal Pengaturan Admin
@@ -1381,10 +1424,10 @@
                 showToast('Tidak ada data untuk diekspor.', true);
                 return;
             }
-
-            const headers = ['Tanggal', 'Jenis Layanan', 'Modal (Rp)', 'Harga Jual (Rp)', 'Laba (Rp)', 'Status Pembayaran'];
+            const headers = ['Tanggal', 'Waktu', 'Jenis Layanan', 'Modal (Rp)', 'Harga Jual (Rp)', 'Laba (Rp)', 'Status Pembayaran'];
             const rows = transactions.map(tx => [
                 tx.date,
+                tx.time || '-',
                 `"${tx.category}"`,
                 tx.cost,
                 tx.sell,
