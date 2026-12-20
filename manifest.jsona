@@ -1,0 +1,19 @@
+{
+  "name": "Kasir & Rekap Kios",
+  "short_name": "Kasir Kios",
+  "description": "Aplikasi Kasir, Stok Barang, dan Catatan Hutang Kios",
+  "start_url": "/kios-wanted/",
+  "scope": "/kios-wanted/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3144/3144456.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+1
