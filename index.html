@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -441,7 +442,7 @@
             <p>&copy; 2026 Kasir & Rekap Kios. Semua hak dilindungi.</p>
             <p class="flex items-center gap-1.5">
                 <i class="fa-solid fa-shield-halved text-emerald-500"></i>
-                Data disimpan aman secara lokal di browser Anda.
+                Data tersinkronisasi aman dengan Cloud Firebase Anda.
             </p>
         </div>
     </footer>
@@ -455,7 +456,7 @@
                 </div>
                 <h3 class="text-lg font-bold text-slate-800">Hapus Semua Data?</h3>
             </div>
-            <p class="text-sm text-slate-600">Tindakan ini akan menghapus seluruh riwayat transaksi secara permanen dari browser ini. Pastikan Anda sudah mengekspor data jika diperlukan.</p>
+            <p class="text-sm text-slate-600">Tindakan ini akan menghapus seluruh riwayat transaksi secara permanen. Pastikan Anda sudah mengekspor data jika diperlukan.</p>
             <div class="flex justify-end gap-2 pt-2">
                 <button onclick="closeClearConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Batal</button>
                 <button onclick="confirmClearAll()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition">Ya, Hapus Semua</button>
@@ -545,13 +546,21 @@
         </div>
     </div>
 
-    <!-- Modul Sinkronisasi Real-Time (Cloud) -->
+    <!-- Modul Sinkronisasi Real-Time (Cloud Firebase Pribadi) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = {
+            apiKey: "AIzaSyA_pFOQdQ2WZuyT9BFEtoiK13cXrAFuVCI",
+            authDomain: "kasir-1b17a.firebaseapp.com",
+            projectId: "kasir-1b17a",
+            storageBucket: "kasir-1b17a.firebasestorage.app",
+            messagingSenderId: "1087099228613",
+            appId: "1:1087099228613:web:5991533681436cf1affbac",
+            measurementId: "G-L5L6VZLM25"
+        };
+
         const statusEl = document.getElementById('sync-status');
 
         function updateSyncStatus(text, colorClass) {
@@ -559,31 +568,14 @@
             statusEl.innerHTML = `<span class="w-2 h-2 rounded-full ${colorClass} inline-block"></span> ${text}`;
         }
 
-        async function initCloudSync() {
-            if (typeof __firebase_config === 'undefined') {
-                updateSyncStatus('Mode Lokal (Offline)', 'bg-slate-300');
-                return;
-            }
+        function initCloudSync() {
             try {
-                const firebaseConfig = JSON.parse(__firebase_config);
                 const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
                 const db = getFirestore(app);
+                const syncRef = doc(db, 'kios_kasir', 'main');
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                const user = auth.currentUser;
-                if (!user) return;
-
-                const syncRef = doc(db, 'artifacts', appId, 'public', 'data', 'kios_sync', 'main');
-
-                // Fungsi untuk mendorong perubahan lokal ke cloud
+                // Fungsi untuk mendorong perubahan lokal ke cloud Firebase
                 window.pushCloudSync = async function(section, data) {
-                    if (!auth.currentUser) return;
                     try {
                         await setDoc(syncRef, {
                             [section]: data,
@@ -1411,3 +1403,4 @@
     </script>
 </body>
 </html>
+```
