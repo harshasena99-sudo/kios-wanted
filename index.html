@@ -272,8 +272,8 @@
 
         <!-- TAB 2: STOK BARANG -->
         <div id="tab-content-stock" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- Form Input Stok Barang -->
-            <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
+            <!-- Form Input Stok Barang (Khusus Admin) -->
+            <section class="admin-only lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
                 <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
                     <i class="fa-solid fa-box-open text-blue-600"></i>
                     Tambah Stok Barang
@@ -310,7 +310,7 @@
             </section>
 
             <!-- Tabel Daftar Stok Barang -->
-            <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
+            <section id="stock-table-section" class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
                 <div class="flex justify-between items-center mb-4">
                     <div>
                         <h3 class="text-lg font-bold text-slate-800">Daftar Stok Barang</h3>
@@ -676,6 +676,18 @@
                     el.classList.add('hidden');
                 }
             });
+
+            // Perlebar tabel stok menjadi penuh saat login sebagai karyawan
+            const stockTableSection = document.getElementById('stock-table-section');
+            if (stockTableSection) {
+                if (role === 'admin') {
+                    stockTableSection.classList.remove('lg:col-span-12');
+                    stockTableSection.classList.add('lg:col-span-8');
+                } else {
+                    stockTableSection.classList.remove('lg:col-span-8');
+                    stockTableSection.classList.add('lg:col-span-12');
+                }
+            }
 
             renderApp();
             renderStocks();
@@ -1048,11 +1060,13 @@
                         <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(item.category)}</td>
                         <td class="py-3 px-4 text-right text-xs font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(item.price)}</td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
+                            ${currentRole === 'admin' ? `
                             <div class="inline-flex items-center gap-2">
                                 <button onclick="updateStockQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">-</button>
                                 <span class="text-xs font-bold ${isLow ? 'text-red-600' : 'text-slate-800'} min-w-[20px] text-center">${item.qty}</span>
                                 <button onclick="updateStockQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">+</button>
-                            </div>
+                            </div>` : `
+                            <span class="text-xs font-bold ${isLow ? 'text-red-600' : 'text-slate-800'}">${item.qty}</span>`}
                         </td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
                             ${currentRole === 'admin' ? `
@@ -1068,6 +1082,10 @@
         }
 
         window.updateStockQty = function(id, delta) {
+            if (currentRole !== 'admin') {
+                showToast('Hanya Admin yang dapat mengubah stok barang!', true);
+                return;
+            }
             const item = stocks.find(s => s.id === id);
             if (!item) return;
             item.qty = Math.max(0, item.qty + delta);
@@ -1076,6 +1094,10 @@
         };
 
         window.deleteStockItem = function(id) {
+            if (currentRole !== 'admin') {
+                showToast('Hanya Admin yang dapat menghapus stok barang!', true);
+                return;
+            }
             stocks = stocks.filter(s => s.id !== id);
             saveStocks();
             renderStocks();
@@ -1206,13 +1228,13 @@
             });
 
             // Filter Transaksi
-            document.getElementById('filter-search').addEventListener('input', renderApp);
-            document.getElementById('filter-date').addEventListener('change', renderApp);
-            document.getElementById('filter-category').addEventListener('change', renderApp);
-
-            // Form Stok Barang
+            // Form Stok Barang (Khusus Admin)
             document.getElementById('stock-form').addEventListener('submit', e => {
                 e.preventDefault();
+                if (currentRole !== 'admin') {
+                    showToast('Hanya Admin yang dapat menambah stok barang!', true);
+                    return;
+                }
                 const name = document.getElementById('stock-name').value.trim();
                 const category = document.getElementById('stock-category').value;
                 const qty = parseInt(document.getElementById('stock-qty').value) || 0;
