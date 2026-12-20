@@ -21,6 +21,27 @@
         body {
             font-family: 'Inter', sans-serif;
         }
+        /* Animasi masuk halus saat berpindah menu */
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .tab-animate {
+            animation: tabFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Efek tekan membal pada tombol navigasi bawah */
+        .nav-press {
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+        .nav-press:active {
+            transform: scale(0.88);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-20 sm:pb-0">
@@ -425,25 +446,25 @@
     <!-- Bottom Navigation Bar (Khusus Mobile / HP) -->
     <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40 sm:hidden">
         <div class="flex justify-around items-center h-16 px-1">
-            <button id="bnav-btn-tx" onclick="switchTab('tx')" class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-blue-600 font-semibold transition">
+            <button id="bnav-btn-tx" onclick="switchTab('tx')" class="nav-press flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-blue-600 font-semibold transition">
                 <i class="fa-solid fa-cash-register text-lg"></i>
                 <span class="text-[10px]">Transaksi</span>
             </button>
-            <button id="bnav-btn-stock" onclick="switchTab('stock')" class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+            <button id="bnav-btn-stock" onclick="switchTab('stock')" class="nav-press flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
                 <i class="fa-solid fa-boxes-stacked text-lg"></i>
                 <span class="text-[10px]">Stok</span>
             </button>
-            <button id="bnav-btn-add" onclick="goToRecordTransaction()" class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 transition">
+            <button id="bnav-btn-add" onclick="goToRecordTransaction()" class="nav-press flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 transition">
                 <div class="bg-blue-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-md -mt-4 border-4 border-white">
                     <i class="fa-solid fa-plus text-sm"></i>
                 </div>
                 <span class="text-[10px] font-semibold">Catat</span>
             </button>
-            <button id="bnav-btn-debt" onclick="switchTab('debt')" class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+            <button id="bnav-btn-debt" onclick="switchTab('debt')" class="nav-press flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
                 <i class="fa-solid fa-book text-lg"></i>
                 <span class="text-[10px]">Hutang</span>
             </button>
-            <button onclick="openSettingsModal()" class="admin-only flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+            <button onclick="openSettingsModal()" class="nav-press admin-only flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
                 <i class="fa-solid fa-gear text-lg"></i>
                 <span class="text-[10px]">Pengaturan</span>
             </button>
@@ -1338,13 +1359,17 @@
                 const bnavBtn = document.getElementById('bnav-btn-' + t);
                 if (!content) return;
                 if (t === tab) {
-                    content.classList.remove('hidden');
+                    content.classList.remove('hidden', 'tab-animate');
+                    // Memicu ulang animasi setiap kali menu dipilih
+                    void content.offsetWidth;
+                    content.classList.add('tab-animate');
                     if (bnavBtn) {
                         bnavBtn.classList.add('text-blue-600', 'font-semibold');
                         bnavBtn.classList.remove('text-slate-500');
                     }
                 } else {
                     content.classList.add('hidden');
+                    content.classList.remove('tab-animate');
                     if (bnavBtn) {
                         bnavBtn.classList.remove('text-blue-600', 'font-semibold');
                         bnavBtn.classList.add('text-slate-500');
