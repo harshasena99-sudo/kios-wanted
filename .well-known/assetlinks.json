@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.harshasena99_sudo.twa",
-        "sha256_cert_fingerprints": ["E1:95:79:EC:F9:AA:49:83:89:B4:74:8F:AF:55:2D:EC:84:02:ED:62:01:F5:89:44:0D:4D:C9:1C:2A:4B:D4:4E"]
+        "sha256_cert_fingerprints": ["2F:EE:5A:6F:E6:80:3A:ED:4C:DE:2C:27:0B:64:68:41:8B:AB:83:90:11:6C:0F:5D:A5:AC:75:30:3E:6E:8B:22"]
       }
     }]
