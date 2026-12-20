@@ -93,7 +93,7 @@
                     <i class="fa-solid fa-chart-line text-xl"></i>
                 </div>
                 <div>
-                    <p class="text-xs font-medium text-slate-500">Total Laba Bersih</p>
+                    <p class="text-xs font-medium text-slate-500">Total Laba Bersih (Lunas)</p>
                     <h4 id="summary-profit" class="text-xl font-bold text-emerald-600">Rp 0</h4>
                 </div>
             </div>
@@ -961,9 +961,12 @@
 
             let totalProfit = 0;
             filtered.forEach(tx => {
-                const cost = tx.cost || 0;
-                const sell = tx.sell || 0;
-                totalProfit += (sell - cost);
+                // Hanya hitung laba untuk transaksi yang sudah Lunas (bukan Belum Lunas / Kasbon)
+                if (tx.payment !== 'Belum Lunas') {
+                    const cost = tx.cost || 0;
+                    const sell = tx.sell || 0;
+                    totalProfit += (sell - cost);
+                }
             });
 
             document.getElementById('summary-count').textContent = filtered.length;
@@ -989,7 +992,7 @@
                         <td class="py-3 px-4 text-xs font-semibold text-slate-800">${escapeHtml(tx.category)}</td>
                         <td class="py-3 px-4 text-right text-xs text-slate-600 whitespace-nowrap">${formatRupiah(tx.cost)}</td>
                         <td class="py-3 px-4 text-right text-xs font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(tx.sell)}</td>
-                        <td class="py-3 px-4 text-right text-xs font-bold ${profit >= 0 ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">${formatRupiah(profit)}</td>
+                        <td class="py-3 px-4 text-right text-xs font-bold ${!isPaid ? 'text-slate-400 italic' : (profit >= 0 ? 'text-emerald-600' : 'text-red-600')} whitespace-nowrap" ${!isPaid ? 'title="Belum dihitung ke laba karena belum lunas"' : ''}>${formatRupiah(profit)}</td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${escapeHtml(tx.payment)}</span>
                         </td>
