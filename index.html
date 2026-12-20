@@ -18,6 +18,9 @@
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             font-family: 'Inter', sans-serif;
         }
@@ -215,6 +218,13 @@
                         </select>
                     </div>
 
+                    <!-- Pilihan Bank (Otomatis Muncul untuk Jasa Transfer Bank) -->
+                    <div id="bank-fields" class="hidden bg-blue-50/70 p-3 rounded-xl border border-blue-100">
+                        <label for="tx-bank" id="tx-suboption-label" class="block text-xs font-medium text-blue-800 mb-1">Pilih Bank Tujuan</label>
+                        <select id="tx-bank" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
+                        </select>
+                    </div>
+
                     <!-- Pilihan Barang (Otomatis Muncul untuk Penjualan Aksesoris) -->
                     <div id="accessory-fields" class="hidden space-y-3 bg-blue-50/70 p-3 rounded-xl border border-blue-100">
                         <div>
@@ -311,7 +321,11 @@
             </div>
 
             <!-- Filter Bar -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Filter Bulan</label>
+                    <input type="month" id="filter-month" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-500 mb-1">Cari Layanan</label>
                     <input type="text" id="filter-search" placeholder="Cari layanan..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
@@ -548,7 +562,7 @@
             </button>
             <button id="bnav-btn-add" onclick="goToRecordTransaction()" class="nav-press flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 transition">
                 <div class="bg-blue-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-md -mt-4 border-4 border-white">
-                    <i class="fa-solid fa-plus text-sm"></i>
+                    <i class="fa-solid fa-cash-register text-sm"></i>
                 </div>
                 <span class="text-[10px] font-semibold">Catat</span>
             </button>
@@ -865,15 +879,37 @@
         }
 
         function setupDateDisplay() {
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Jakarta' };
             document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', options);
         }
 
+        // Helper tanggal & jam lokal Indonesia (WIB - Asia/Jakarta) format 24 jam
+        function getIndonesiaDate() {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Jakarta',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(new Date());
+        }
+
+        function getIndonesiaTime24() {
+            return new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).format(new Date()).replace(/\./g, ':');
+        }
+
         function setDefaultFormDate() {
-            const today = new Date().toISOString().split('T')[0];
+            const today = getIndonesiaDate();
             document.getElementById('tx-date').value = today;
             const debtDate = document.getElementById('debt-date');
             if (debtDate) debtDate.value = today;
+            const filterMonth = document.getElementById('filter-month');
+            if (filterMonth && !filterMonth.value) filterMonth.value = today.slice(0, 7);
         }
 
         function loadTransactions() {
@@ -922,11 +958,53 @@
         function toggleAccessoryFields() {
             const cat = document.getElementById('tx-category').value;
             const box = document.getElementById('accessory-fields');
+            const bankBox = document.getElementById('bank-fields');
+            const subSelect = document.getElementById('tx-bank');
+            const subLabel = document.getElementById('tx-suboption-label');
+
+            const subOptionsMap = {
+                'Transfer Bank': {
+                    label: 'Pilih Bank Tujuan',
+                    options: ['BCA', 'BRI', 'BNI', 'Mandiri', 'BSI', 'SeaBank', 'CIMB Niaga', 'Bank Jago', 'Permata', 'Danamon', 'Bank Lainnya']
+                },
+                'Top Up E-Wallet': {
+                    label: 'Pilih E-Wallet',
+                    options: ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'LinkAja', 'iSaku', 'E-Wallet Lainnya']
+                },
+                'Pulsa': {
+                    label: 'Pilih Provider',
+                    options: ['Telkomsel', 'Indosat', 'XL', 'Axis', 'Tri (3)', 'Smartfren', 'by.U']
+                },
+                'Paket Data': {
+                    label: 'Pilih Provider',
+                    options: ['Telkomsel', 'Indosat', 'XL', 'Axis', 'Tri (3)', 'Smartfren', 'by.U']
+                },
+                'Token Listrik & PPOB': {
+                    label: 'Pilih Jenis PPOB',
+                    options: ['Token Listrik (PLN)', 'Tagihan Listrik', 'BPJS', 'PDAM', 'WiFi / IndiHome', 'PPOB Lainnya']
+                }
+            };
+
             if (cat === 'Penjualan Aksesoris') {
                 box.classList.remove('hidden');
                 populateStockDropdown();
+                setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
             } else {
                 box.classList.add('hidden');
+            }
+
+            if (bankBox && subSelect) {
+                const config = subOptionsMap[cat];
+                if (config) {
+                    if (subLabel) subLabel.textContent = config.label;
+                    const prevVal = subSelect.value;
+                    subSelect.innerHTML = config.options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+                    if (config.options.includes(prevVal)) subSelect.value = prevVal;
+                    bankBox.classList.remove('hidden');
+                    setTimeout(() => bankBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+                } else {
+                    bankBox.classList.add('hidden');
+                }
             }
         }
 
@@ -948,7 +1026,8 @@
             const cost = parseNumberInput(document.getElementById('tx-cost').value);
             const sell = parseNumberInput(document.getElementById('tx-sell').value);
             const payment = document.getElementById('tx-payment').value;
-
+            const bankBox = document.getElementById('bank-fields');
+            const bank = (bankBox && !bankBox.classList.contains('hidden')) ? (document.getElementById('tx-bank')?.value || '') : '';
             let stockId = null;
             let qty = 0;
 
@@ -977,7 +1056,7 @@
                         }
                         newItem.qty -= qty;
                     }
-                    transactions[idx] = { ...oldTx, date, category, cost, sell, payment, stockId, qty };
+                    transactions[idx] = { ...oldTx, date, category, bank, cost, sell, payment, stockId, qty };
                     saveStocks();
                     renderStocks();
                     showToast('Transaksi berhasil diperbarui!');
@@ -994,16 +1073,14 @@
                     renderStocks();
                 }
 
-                const now = new Date();
-                const time = [now.getHours(), now.getMinutes(), now.getSeconds()]
-                    .map(n => String(n).padStart(2, '0'))
-                    .join(':');
+                const time = getIndonesiaTime24();
 
                 transactions.unshift({
                     id: 'tx_' + Date.now(),
                     date,
                     time,
                     category,
+                    bank,
                     cost,
                     sell,
                     payment,
@@ -1028,6 +1105,7 @@
             document.getElementById('tx-qty').value = 1;
             setDefaultFormDate();
             updateProfitPreview();
+            toggleAccessoryFields();
         }
 
         window.editTransaction = function(id) {
@@ -1038,6 +1116,9 @@
             document.getElementById('tx-date').value = tx.date;
             document.getElementById('tx-category').value = tx.category;
             toggleAccessoryFields();
+            if (tx.bank && document.getElementById('tx-bank')) {
+                document.getElementById('tx-bank').value = tx.bank;
+            }
             if (tx.stockId) {
                 document.getElementById('tx-stock-item').value = tx.stockId;
                 document.getElementById('tx-qty').value = tx.qty || 1;
@@ -1070,6 +1151,7 @@
         };
 
         window.resetFilters = function() {
+            document.getElementById('filter-month').value = getIndonesiaDate().slice(0, 7);
             document.getElementById('filter-search').value = '';
             document.getElementById('filter-date').value = '';
             document.getElementById('filter-category').value = 'Semua';
@@ -1078,7 +1160,7 @@
 
         // Render Performa Beranda
         function renderHomeSummary() {
-            const today = new Date().toISOString().split('T')[0];
+            const today = getIndonesiaDate();
             const todayTx = transactions.filter(tx => tx.date === today);
             const todayProfit = todayTx.filter(tx => tx.payment !== 'Belum Lunas').reduce((s, t) => s + ((t.sell || 0) - (t.cost || 0)), 0);
             const todayCost = todayTx.reduce((s, t) => s + (t.cost || 0), 0);
@@ -1114,26 +1196,31 @@
         }
 
         function renderApp() {
+            const filterMonth = document.getElementById('filter-month')?.value || '';
             const search = document.getElementById('filter-search').value.toLowerCase();
             const filterDate = document.getElementById('filter-date').value;
             const filterCat = document.getElementById('filter-category').value;
 
             const filtered = transactions.filter(tx => {
+                const matchMonth = !filterMonth || (tx.date || '').startsWith(filterMonth);
                 const matchSearch = (tx.category || '').toLowerCase().includes(search);
                 const matchDate = !filterDate || tx.date === filterDate;
                 const matchCat = filterCat === 'Semua' || tx.category === filterCat;
-                return matchSearch && matchDate && matchCat;
+                return matchMonth && matchSearch && matchDate && matchCat;
             });
 
-            let totalProfit = 0;
-            filtered.forEach(tx => {
+            // Hitung Total Transaksi & Laba Bersih khusus HARI INI (reset otomatis setiap pukul 00:00 WIB)
+            const todayWIB = getIndonesiaDate();
+            const todayTransactions = transactions.filter(tx => tx.date === todayWIB);
+            let todayProfit = 0;
+            todayTransactions.forEach(tx => {
                 if (tx.payment !== 'Belum Lunas') {
-                    totalProfit += ((tx.sell || 0) - (tx.cost || 0));
+                    todayProfit += ((tx.sell || 0) - (tx.cost || 0));
                 }
             });
 
-            document.getElementById('summary-count').textContent = filtered.length;
-            document.getElementById('summary-profit').textContent = formatRupiah(totalProfit);
+            document.getElementById('summary-count').textContent = todayTransactions.length;
+            document.getElementById('summary-profit').textContent = formatRupiah(todayProfit);
             document.getElementById('stat-count').textContent = filtered.length;
 
             const tbody = document.getElementById('transaction-table-body');
@@ -1155,7 +1242,7 @@
                             <div>${tx.date}</div>
                             ${tx.time ? `<div class="text-[11px] text-slate-400 font-mono">${tx.time}</div>` : ''}
                         </td>
-                        <td class="py-3 px-4 text-xs font-semibold text-slate-800">${escapeHtml(tx.category)}</td>
+                        <td class="py-3 px-4 text-xs font-semibold text-slate-800">${escapeHtml(tx.category)}${tx.bank ? ` <span class="text-blue-600 font-medium">(${escapeHtml(tx.bank)})</span>` : ''}</td>
                         <td class="py-3 px-4 text-right text-xs text-slate-600 whitespace-nowrap">${formatRupiah(tx.cost)}</td>
                         <td class="py-3 px-4 text-right text-xs font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(tx.sell)}</td>
                         <td class="py-3 px-4 text-right text-xs font-bold ${!isPaid ? 'text-slate-400 italic' : (profit >= 0 ? 'text-emerald-600' : 'text-red-600')} whitespace-nowrap">${formatRupiah(profit)}</td>
@@ -1376,6 +1463,14 @@
                 });
             });
 
+            // Auto-scroll halus saat pengguna mengetuk/fokus ke kolom form di HP
+            document.querySelectorAll('#transaction-form input, #transaction-form select, #stock-form input, #stock-form select, #debt-form input, #debt-form select').forEach(el => {
+                el.addEventListener('focus', () => {
+                    setTimeout(() => {
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 120);
+                });
+            });
             document.getElementById('filter-search').addEventListener('input', renderApp);
             document.getElementById('filter-date').addEventListener('change', renderApp);
             document.getElementById('filter-category').addEventListener('change', renderApp);
@@ -1550,7 +1645,7 @@
             const rows = transactions.map(tx => [
                 tx.date,
                 tx.time || '-',
-                `"${tx.category}"`,
+                `"${tx.category}${tx.bank ? ' - ' + tx.bank : ''}"`,
                 tx.cost,
                 tx.sell,
                 (tx.sell || 0) - (tx.cost || 0),
