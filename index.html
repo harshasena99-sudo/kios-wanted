@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,9 +12,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Rekap Transaksi">
     <link rel="manifest" href="manifest.json">
-    <!-- Tailwind CSS untuk styling modern dan responsif -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome untuk ikon -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +25,6 @@
         body {
             font-family: 'Inter', sans-serif;
         }
-        /* Animasi masuk halus saat berpindah menu */
         @keyframes tabFadeIn {
             from {
                 opacity: 0;
@@ -38,7 +38,6 @@
         .tab-animate {
             animation: tabFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        /* Efek tekan membal pada tombol navigasi bawah */
         .nav-press {
             transition: transform 0.15s ease, color 0.15s ease;
         }
@@ -56,7 +55,6 @@
     <header class="bg-blue-600 text-white shadow-md sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center gap-2">
             <div class="flex items-center gap-3 min-w-0">
-                <!-- Tombol Menu Samping -->
                 <button id="open-drawer-btn" type="button" onclick="openDrawer()" class="bg-white/20 hover:bg-white/30 active:scale-95 w-10 h-10 rounded-xl flex items-center justify-center transition shrink-0" aria-label="Buka Menu">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
@@ -109,7 +107,7 @@
                 <i class="fa-solid fa-house w-5 text-center text-blue-500"></i> Beranda & Performa
             </button>
             <button type="button" onclick="goToRecordTransaction(); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
-                <i class="fa-solid fa-circle-plus w-5 text-center text-blue-500"></i> Catat Transaksi
+                <i class="fa-solid fa-cash-register w-5 text-center text-blue-500"></i> Catat Transaksi
             </button>
             <button type="button" onclick="switchTab('history'); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-clock-rotate-left w-5 text-center text-blue-500"></i> Riwayat & Rekap Transaksi
@@ -185,25 +183,20 @@
 
         <!-- TAB 1: CATAT TRANSAKSI -->
         <div id="tab-content-tx" class="hidden space-y-4">
-            <!-- Form Input Transaksi (Di Atas) -->
             <section id="tx-form-section" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6 scroll-mt-20">
                 <div class="flex flex-col items-center justify-center mb-4 gap-1.5">
-                    <h3 class="text-lg font-bold text-slate-800 text-center">
-                        Catat Transaksi
-                    </h3>
+                    <h3 class="text-lg font-bold text-slate-800 text-center">Catat Transaksi</h3>
                     <span id="form-mode-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">Mode Edit</span>
                 </div>
 
                 <form id="transaction-form" class="space-y-4">
                     <input type="hidden" id="edit-id">
 
-                    <!-- Tanggal -->
                     <div>
                         <label for="tx-date" class="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
                         <input type="date" id="tx-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
                     </div>
 
-                    <!-- Kategori Layanan -->
                     <div>
                         <label for="tx-category" class="block text-sm font-medium text-slate-700 mb-1">Jenis Layanan</label>
                         <select id="tx-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white transition">
@@ -218,11 +211,10 @@
                         </select>
                     </div>
 
-                    <!-- Pilihan Bank (Otomatis Muncul untuk Jasa Transfer Bank) -->
+                    <!-- Sub-opsi Dinamis (Bank / E-Wallet / Provider / PPOB) -->
                     <div id="bank-fields" class="hidden bg-blue-50/70 p-3 rounded-xl border border-blue-100">
-                        <label for="tx-bank" id="tx-suboption-label" class="block text-xs font-medium text-blue-800 mb-1">Pilih Bank Tujuan</label>
-                        <select id="tx-bank" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
-                        </select>
+                        <label for="tx-bank" id="tx-suboption-label" class="block text-xs font-medium text-blue-800 mb-1">Pilih Opsi</label>
+                        <select id="tx-bank" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition"></select>
                     </div>
 
                     <!-- Pilihan Barang (Otomatis Muncul untuk Penjualan Aksesoris) -->
@@ -239,7 +231,6 @@
                         </div>
                     </div>
 
-                    <!-- Modal & Harga Jual -->
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="tx-cost" class="block text-sm font-medium text-slate-700 mb-1">Modal (Rp)</label>
@@ -251,13 +242,11 @@
                         </div>
                     </div>
 
-                    <!-- Estimasi Laba Otomatis -->
                     <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex justify-between items-center">
                         <span class="text-xs font-medium text-emerald-700">Estimasi Laba / Admin:</span>
                         <span id="profit-preview" class="text-sm font-bold text-emerald-700">Rp 0</span>
                     </div>
 
-                    <!-- Status Pembayaran -->
                     <div>
                         <label for="tx-payment" class="block text-sm font-medium text-slate-700 mb-1">Status Pembayaran</label>
                         <select id="tx-payment" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white transition">
@@ -267,7 +256,6 @@
                         </select>
                     </div>
 
-                    <!-- Tombol Aksi -->
                     <div class="flex gap-2 pt-2">
                         <button type="submit" id="btn-submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-save"></i>
@@ -280,14 +268,14 @@
                 </form>
             </section>
 
-            <!-- Kartu Ringkasan Keuangan (Dipindah ke Bawah Form Catat Transaksi) -->
+            <!-- Kartu Ringkasan Harian (Reset setiap pukul 00:00 WIB) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex items-center gap-4">
                     <div class="bg-blue-50 text-blue-600 p-3.5 rounded-2xl">
                         <i class="fa-solid fa-receipt text-xl"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-slate-500">Total Transaksi</p>
+                        <p class="text-xs font-medium text-slate-500">Total Transaksi (Hari Ini)</p>
                         <h4 id="summary-count" class="text-xl font-bold text-slate-800">0</h4>
                     </div>
                 </div>
@@ -301,9 +289,9 @@
                     </div>
                 </div>
             </div>
-        </div> <!-- Akhir Tab Catat Transaksi -->
+        </div>
 
-        <!-- TAB 2: RIWAYAT & REKAP TRANSAKSI (Diakses dari Menu Samping ☰) -->
+        <!-- TAB 2: RIWAYAT & REKAP TRANSAKSI -->
         <section id="tab-content-history" class="hidden bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6 flex flex-col">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
                 <div>
@@ -320,14 +308,13 @@
                 </div>
             </div>
 
-            <!-- Filter Bar -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
                 <div>
                     <label class="block text-xs font-medium text-slate-500 mb-1">Filter Bulan</label>
                     <input type="month" id="filter-month" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-500 mb-1">Cari Layanan</label>
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Cari Layanan / Opsi</label>
                     <input type="text" id="filter-search" placeholder="Cari layanan..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
                 </div>
                 <div>
@@ -352,11 +339,10 @@
 
             <div class="flex justify-end mb-2">
                 <button onclick="resetFilters()" class="text-xs text-blue-600 hover:underline font-medium">
-                    <i class="fa-solid fa-rotate-left"></i> Tampilkan Semua Data
+                    <i class="fa-solid fa-rotate-left"></i> Reset ke Bulan Ini
                 </button>
             </div>
 
-            <!-- Tabel Responsif -->
             <div class="overflow-x-auto rounded-xl border border-slate-200">
                 <table class="w-full text-left border-collapse">
                     <thead>
@@ -370,23 +356,19 @@
                             <th class="py-3 px-4 font-semibold text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody id="transaction-table-body" class="divide-y divide-slate-200 text-sm">
-                        <!-- Data akan dimuat di sini melalui JavaScript -->
-                    </tbody>
+                    <tbody id="transaction-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
                 </table>
             </div>
 
-            <!-- Pesan Kosong -->
             <div id="empty-state" class="hidden text-center py-12 text-slate-400">
                 <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
                 <p class="text-sm font-medium">Belum ada transaksi yang sesuai.</p>
-                <p class="text-xs">Silakan tambahkan transaksi baru melalui tombol + Catat.</p>
+                <p class="text-xs">Silakan tambahkan transaksi baru melalui tombol Catat.</p>
             </div>
         </section>
 
         <!-- TAB 3: STOK BARANG -->
         <div id="tab-content-stock" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- Form Input Stok Barang (Khusus Admin) -->
             <section class="admin-only lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
                 <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
                     <i class="fa-solid fa-box-open text-blue-600"></i>
@@ -423,7 +405,6 @@
                 </form>
             </section>
 
-            <!-- Tabel Daftar Stok Barang -->
             <section id="stock-table-section" class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
                 <div class="flex justify-between items-center mb-4">
                     <div>
@@ -442,9 +423,7 @@
                                 <th class="py-3 px-4 font-semibold text-center">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="stock-table-body" class="divide-y divide-slate-200 text-sm">
-                            <!-- Data stok dimuat di sini -->
-                        </tbody>
+                        <tbody id="stock-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
                     </table>
                 </div>
                 <div id="stock-empty-state" class="hidden text-center py-12 text-slate-400">
@@ -457,7 +436,6 @@
 
         <!-- TAB 4: PENCATATAN HUTANG / KASBON -->
         <div id="tab-content-debt" class="hidden space-y-6">
-            <!-- Ringkasan Hutang -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex items-center gap-4">
                     <div class="bg-red-50 text-red-600 p-3.5 rounded-2xl">
@@ -480,7 +458,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Form Input Hutang -->
                 <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
                     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
                         <i class="fa-solid fa-book-medical text-blue-600"></i>
@@ -510,7 +487,6 @@
                     </form>
                 </section>
 
-                <!-- Tabel Daftar Hutang -->
                 <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
                         <div>
@@ -534,9 +510,7 @@
                                     <th class="py-3 px-4 font-semibold text-center">Aksi</th>
                                 </tr>
                             </thead>
-                            <tbody id="debt-table-body" class="divide-y divide-slate-200 text-sm">
-                                <!-- Data hutang dimuat di sini -->
-                            </tbody>
+                            <tbody id="debt-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
                         </table>
                     </div>
                     <div id="debt-empty-state" class="hidden text-center py-12 text-slate-400">
@@ -549,30 +523,34 @@
         </div>
     </main>
 
-    <!-- Bottom Navigation Bar (Khusus Mobile / HP) -->
+    <!-- Bottom Navigation Bar (5 Kolom Simetris di Semua Perangkat) -->
     <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40 sm:hidden">
-        <div class="flex justify-around items-center h-16 px-1">
-            <button id="bnav-btn-home" onclick="switchTab('home')" class="nav-press flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-blue-600 font-semibold transition">
+        <div class="grid grid-cols-5 items-center h-16 px-1">
+            <button id="bnav-btn-home" onclick="switchTab('home')" class="nav-press flex flex-col items-center justify-center gap-1 py-1.5 text-blue-600 font-semibold transition">
                 <i class="fa-solid fa-house text-lg"></i>
                 <span class="text-[10px]">Beranda</span>
             </button>
-            <button id="bnav-btn-stock" onclick="switchTab('stock')" class="nav-press flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+            <button id="bnav-btn-stock" onclick="switchTab('stock')" class="nav-press flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
                 <i class="fa-solid fa-boxes-stacked text-lg"></i>
                 <span class="text-[10px]">Stok</span>
             </button>
-            <button id="bnav-btn-add" onclick="goToRecordTransaction()" class="nav-press flex-1 flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 transition">
-                <div class="bg-blue-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-md -mt-4 border-4 border-white">
+            <button id="bnav-btn-add" onclick="goToRecordTransaction()" class="nav-press flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 transition">
+                <div class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md -mt-4 border-4 border-white">
                     <i class="fa-solid fa-cash-register text-sm"></i>
                 </div>
                 <span class="text-[10px] font-semibold">Catat</span>
             </button>
-            <button id="bnav-btn-debt" onclick="switchTab('debt')" class="nav-press flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+            <button id="bnav-btn-debt" onclick="switchTab('debt')" class="nav-press flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
                 <i class="fa-solid fa-book text-lg"></i>
                 <span class="text-[10px]">Hutang</span>
             </button>
-            <button onclick="openSettingsModal()" class="nav-press admin-only flex-1 flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+            <button onclick="openSettingsModal()" class="nav-press admin-only flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
                 <i class="fa-solid fa-gear text-lg"></i>
                 <span class="text-[10px]">Pengaturan</span>
+            </button>
+            <button id="bnav-btn-history" onclick="switchTab('history')" class="nav-press staff-only hidden flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
+                <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                <span class="text-[10px]">Riwayat</span>
             </button>
         </div>
     </nav>
@@ -605,7 +583,7 @@
         </div>
     </div>
 
-    <!-- Modal Pengaturan Admin (Ganti PIN & Backup/Restore) -->
+    <!-- Modal Pengaturan Admin -->
     <div id="settings-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -618,7 +596,6 @@
                 </button>
             </div>
 
-            <!-- Form Ganti PIN -->
             <form id="pin-settings-form" class="space-y-3">
                 <h4 class="text-sm font-bold text-slate-700">Ganti PIN Akses</h4>
                 <div class="grid grid-cols-2 gap-3">
@@ -636,7 +613,6 @@
                 </button>
             </form>
 
-            <!-- Backup & Restore -->
             <div class="pt-4 border-t border-slate-100 space-y-3">
                 <h4 class="text-sm font-bold text-slate-700">Backup & Restore Data (JSON)</h4>
                 <p class="text-xs text-slate-500">Simpan cadangan seluruh data (Transaksi, Stok, Hutang) agar aman atau mudah dipindahkan ke HP lain.</p>
@@ -686,7 +662,7 @@
         </div>
     </div>
 
-    <!-- Modul Sinkronisasi Real-Time (Cloud Firebase Pribadi) -->
+    <!-- Modul Sinkronisasi Real-Time (Cloud Firebase) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -757,25 +733,69 @@
     </script>
 
     <script>
-        // Kunci penyimpanan LocalStorage
         const STORAGE_KEY = 'kios_kasir_transactions_v1';
         const STOCK_STORAGE_KEY = 'kios_kasir_stocks_v1';
         const DEBT_STORAGE_KEY = 'kios_kasir_debts_v1';
         const ROLE_SESSION_KEY = 'kios_kasir_role_v1';
         const PINS_STORAGE_KEY = 'kios_kasir_pins_v1';
 
-        // Konfigurasi PIN
+        const SUB_OPTIONS_MAP = {
+            'Transfer Bank': {
+                label: 'Pilih Bank Tujuan',
+                options: ['BCA', 'BRI', 'BNI', 'Mandiri', 'BSI', 'SeaBank', 'CIMB Niaga', 'Bank Jago', 'Permata', 'Danamon', 'Bank Lainnya']
+            },
+            'Top Up E-Wallet': {
+                label: 'Pilih E-Wallet',
+                options: ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'LinkAja', 'iSaku', 'Lainnya']
+            },
+            'Pulsa': {
+                label: 'Pilih Provider Pulsa',
+                options: ['Telkomsel', 'Indosat', 'XL', 'Axis', 'Tri (3)', 'Smartfren', 'by.U']
+            },
+            'Paket Data': {
+                label: 'Pilih Provider Paket Data',
+                options: ['Telkomsel', 'Indosat', 'XL', 'Axis', 'Tri (3)', 'Smartfren', 'by.U']
+            },
+            'Token Listrik & PPOB': {
+                label: 'Pilih Jenis PPOB',
+                options: ['Token Listrik (PLN)', 'Tagihan Listrik', 'BPJS', 'PDAM', 'WiFi / IndiHome', 'Cicilan / Lainnya']
+            }
+        };
+
         let appPins = { admin: '1234', staff: '0000' };
         try {
             const savedPins = localStorage.getItem(PINS_STORAGE_KEY);
             if (savedPins) appPins = { ...appPins, ...JSON.parse(savedPins) };
         } catch (e) {}
 
-        // State aplikasi
         let transactions = [];
         let stocks = [];
         let debts = [];
         let currentRole = null;
+
+        // Waktu Indonesia (WIB / Asia/Jakarta) Format 24 Jam
+        function getIndonesiaDate() {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Jakarta',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(new Date());
+        }
+
+        function getIndonesiaMonth() {
+            return getIndonesiaDate().slice(0, 7);
+        }
+
+        function getIndonesiaTime24() {
+            return new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).format(new Date());
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             setupDateDisplay();
@@ -788,13 +808,14 @@
             renderApp();
             renderStocks();
             renderDebts();
+            toggleAccessoryFields();
         });
 
-        // Kontrol Menu Samping (Drawer)
         window.openDrawer = function() {
             document.getElementById('drawer-overlay').classList.remove('hidden');
             document.getElementById('side-drawer').classList.remove('-translate-x-full');
         };
+
         window.closeDrawer = function() {
             document.getElementById('drawer-overlay').classList.add('hidden');
             document.getElementById('side-drawer').classList.add('-translate-x-full');
@@ -817,6 +838,14 @@
 
             document.querySelectorAll('.admin-only').forEach(el => {
                 if (role === 'admin') {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.staff-only').forEach(el => {
+                if (role === 'staff') {
                     el.classList.remove('hidden');
                 } else {
                     el.classList.add('hidden');
@@ -858,58 +887,26 @@
             return digits ? parseInt(digits, 10) : 0;
         }
 
-        function loadStocks() {
-            try {
-                const raw = localStorage.getItem(STOCK_STORAGE_KEY);
-                stocks = raw ? JSON.parse(raw) : [];
-            } catch (e) {
-                stocks = [];
-            }
-        }
-
-        function saveStocks() {
-            try {
-                localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stocks));
-                if (typeof window.pushCloudSync === 'function') {
-                    window.pushCloudSync('stocks', stocks);
-                }
-            } catch (e) {
-                showToast('Gagal menyimpan data stok.', true);
-            }
-        }
-
         function setupDateDisplay() {
-            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Jakarta' };
-            document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', options);
-        }
-
-        // Helper tanggal & jam lokal Indonesia (WIB - Asia/Jakarta) format 24 jam
-        function getIndonesiaDate() {
-            return new Intl.DateTimeFormat('en-CA', {
+            const options = {
                 timeZone: 'Asia/Jakarta',
+                weekday: 'long',
                 year: 'numeric',
-                month: '2-digit',
-                day: '2-digit'
-            }).format(new Date());
-        }
-
-        function getIndonesiaTime24() {
-            return new Intl.DateTimeFormat('id-ID', {
-                timeZone: 'Asia/Jakarta',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            }).format(new Date()).replace(/\./g, ':');
+                month: 'long',
+                day: 'numeric'
+            };
+            const el = document.getElementById('current-date');
+            if (el) el.textContent = new Date().toLocaleDateString('id-ID', options);
         }
 
         function setDefaultFormDate() {
             const today = getIndonesiaDate();
-            document.getElementById('tx-date').value = today;
+            const txDate = document.getElementById('tx-date');
+            if (txDate) txDate.value = today;
             const debtDate = document.getElementById('debt-date');
             if (debtDate) debtDate.value = today;
             const filterMonth = document.getElementById('filter-month');
-            if (filterMonth && !filterMonth.value) filterMonth.value = today.slice(0, 7);
+            if (filterMonth && !filterMonth.value) filterMonth.value = getIndonesiaMonth();
         }
 
         function loadTransactions() {
@@ -929,6 +926,26 @@
                 }
             } catch (e) {
                 showToast('Gagal menyimpan data ke browser.', true);
+            }
+        }
+
+        function loadStocks() {
+            try {
+                const raw = localStorage.getItem(STOCK_STORAGE_KEY);
+                stocks = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                stocks = [];
+            }
+        }
+
+        function saveStocks() {
+            try {
+                localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stocks));
+                if (typeof window.pushCloudSync === 'function') {
+                    window.pushCloudSync('stocks', stocks);
+                }
+            } catch (e) {
+                showToast('Gagal menyimpan data stok.', true);
             }
         }
 
@@ -957,54 +974,28 @@
 
         function toggleAccessoryFields() {
             const cat = document.getElementById('tx-category').value;
-            const box = document.getElementById('accessory-fields');
+            const accBox = document.getElementById('accessory-fields');
             const bankBox = document.getElementById('bank-fields');
-            const subSelect = document.getElementById('tx-bank');
+            const bankSelect = document.getElementById('tx-bank');
             const subLabel = document.getElementById('tx-suboption-label');
 
-            const subOptionsMap = {
-                'Transfer Bank': {
-                    label: 'Pilih Bank Tujuan',
-                    options: ['BCA', 'BRI', 'BNI', 'Mandiri', 'BSI', 'SeaBank', 'CIMB Niaga', 'Bank Jago', 'Permata', 'Danamon', 'Bank Lainnya']
-                },
-                'Top Up E-Wallet': {
-                    label: 'Pilih E-Wallet',
-                    options: ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'LinkAja', 'iSaku', 'E-Wallet Lainnya']
-                },
-                'Pulsa': {
-                    label: 'Pilih Provider',
-                    options: ['Telkomsel', 'Indosat', 'XL', 'Axis', 'Tri (3)', 'Smartfren', 'by.U']
-                },
-                'Paket Data': {
-                    label: 'Pilih Provider',
-                    options: ['Telkomsel', 'Indosat', 'XL', 'Axis', 'Tri (3)', 'Smartfren', 'by.U']
-                },
-                'Token Listrik & PPOB': {
-                    label: 'Pilih Jenis PPOB',
-                    options: ['Token Listrik (PLN)', 'Tagihan Listrik', 'BPJS', 'PDAM', 'WiFi / IndiHome', 'PPOB Lainnya']
-                }
-            };
-
             if (cat === 'Penjualan Aksesoris') {
-                box.classList.remove('hidden');
+                accBox.classList.remove('hidden');
                 populateStockDropdown();
-                setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+                setTimeout(() => accBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
             } else {
-                box.classList.add('hidden');
+                accBox.classList.add('hidden');
             }
 
-            if (bankBox && subSelect) {
-                const config = subOptionsMap[cat];
-                if (config) {
-                    if (subLabel) subLabel.textContent = config.label;
-                    const prevVal = subSelect.value;
-                    subSelect.innerHTML = config.options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
-                    if (config.options.includes(prevVal)) subSelect.value = prevVal;
-                    bankBox.classList.remove('hidden');
-                    setTimeout(() => bankBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-                } else {
-                    bankBox.classList.add('hidden');
-                }
+            const subConfig = SUB_OPTIONS_MAP[cat];
+            if (subConfig) {
+                subLabel.textContent = subConfig.label;
+                bankSelect.innerHTML = subConfig.options.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('');
+                bankBox.classList.remove('hidden');
+                setTimeout(() => bankBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+            } else {
+                bankBox.classList.add('hidden');
+                bankSelect.innerHTML = '';
             }
         }
 
@@ -1023,11 +1014,11 @@
             const editId = document.getElementById('edit-id').value;
             const date = document.getElementById('tx-date').value;
             const category = document.getElementById('tx-category').value;
+            const bank = SUB_OPTIONS_MAP[category] ? document.getElementById('tx-bank').value : '';
             const cost = parseNumberInput(document.getElementById('tx-cost').value);
             const sell = parseNumberInput(document.getElementById('tx-sell').value);
             const payment = document.getElementById('tx-payment').value;
-            const bankBox = document.getElementById('bank-fields');
-            const bank = (bankBox && !bankBox.classList.contains('hidden')) ? (document.getElementById('tx-bank')?.value || '') : '';
+
             let stockId = null;
             let qty = 0;
 
@@ -1101,22 +1092,22 @@
             document.getElementById('form-mode-badge').classList.add('hidden');
             document.getElementById('btn-cancel-edit').classList.add('hidden');
             document.getElementById('btn-submit').innerHTML = '<i class="fa-solid fa-save"></i><span>Simpan Transaksi</span>';
-            document.getElementById('accessory-fields').classList.add('hidden');
             document.getElementById('tx-qty').value = 1;
             setDefaultFormDate();
-            updateProfitPreview();
             toggleAccessoryFields();
+            updateProfitPreview();
         }
 
         window.editTransaction = function(id) {
             const tx = transactions.find(t => t.id === id);
             if (!tx) return;
 
+            switchTab('tx');
             document.getElementById('edit-id').value = tx.id;
             document.getElementById('tx-date').value = tx.date;
             document.getElementById('tx-category').value = tx.category;
             toggleAccessoryFields();
-            if (tx.bank && document.getElementById('tx-bank')) {
+            if (tx.bank && SUB_OPTIONS_MAP[tx.category]) {
                 document.getElementById('tx-bank').value = tx.bank;
             }
             if (tx.stockId) {
@@ -1131,7 +1122,7 @@
             document.getElementById('btn-cancel-edit').classList.remove('hidden');
             document.getElementById('btn-submit').innerHTML = '<i class="fa-solid fa-pen-to-square"></i><span>Update Transaksi</span>';
             updateProfitPreview();
-            switchTab('tx');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.deleteTransaction = function(id) {
@@ -1151,67 +1142,80 @@
         };
 
         window.resetFilters = function() {
-            document.getElementById('filter-month').value = getIndonesiaDate().slice(0, 7);
+            document.getElementById('filter-month').value = getIndonesiaMonth();
             document.getElementById('filter-search').value = '';
             document.getElementById('filter-date').value = '';
             document.getElementById('filter-category').value = 'Semua';
             renderApp();
         };
 
-        // Render Performa Beranda
         function renderHomeSummary() {
             const today = getIndonesiaDate();
             const todayTx = transactions.filter(tx => tx.date === today);
-            const todayProfit = todayTx.filter(tx => tx.payment !== 'Belum Lunas').reduce((s, t) => s + ((t.sell || 0) - (t.cost || 0)), 0);
-            const todayCost = todayTx.reduce((s, t) => s + (t.cost || 0), 0);
-            const unpaidDebt = debts.filter(d => d.status !== 'Lunas').reduce((s, d) => s + (d.amount || 0), 0);
+            let todayProfit = 0;
+            let todayCost = 0;
 
-            const elCount = document.getElementById('home-today-count');
-            const elProfit = document.getElementById('home-today-profit');
-            const elCost = document.getElementById('home-today-cost');
-            const elDebt = document.getElementById('home-unpaid-debt');
-            if (elCount) elCount.textContent = todayTx.length;
-            if (elProfit) elProfit.textContent = formatRupiah(todayProfit);
-            if (elCost) elCost.textContent = formatRupiah(todayCost);
-            if (elDebt) elDebt.textContent = formatRupiah(unpaidDebt);
+            todayTx.forEach(tx => {
+                todayCost += (tx.cost || 0);
+                if (tx.payment !== 'Belum Lunas') {
+                    todayProfit += ((tx.sell || 0) - (tx.cost || 0));
+                }
+            });
 
+            const unpaidDebt = debts
+                .filter(d => d.status !== 'Lunas')
+                .reduce((sum, d) => sum + (d.amount || 0), 0);
+
+            const countEl = document.getElementById('home-today-count');
+            const profitEl = document.getElementById('home-today-profit');
+            const costEl = document.getElementById('home-today-cost');
+            const debtEl = document.getElementById('home-unpaid-debt');
             const topEl = document.getElementById('home-top-services');
-            if (!topEl) return;
-            const counts = {};
-            transactions.forEach(t => counts[t.category] = (counts[t.category] || 0) + 1);
-            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-            if (!sorted.length) {
-                topEl.innerHTML = '<p>Belum ada data transaksi.</p>';
-            } else {
-                const max = sorted[0][1];
-                topEl.innerHTML = sorted.map(([name, cnt]) => `
-                    <div>
-                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1"><span>${escapeHtml(name)}</span><span>${cnt}x</span></div>
-                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-blue-600 rounded-full" style="width:${Math.round((cnt / max) * 100)}%"></div>
-                        </div>
-                    </div>
-                `).join('');
+
+            if (countEl) countEl.textContent = todayTx.length;
+            if (profitEl) profitEl.textContent = formatRupiah(todayProfit);
+            if (costEl) costEl.textContent = formatRupiah(todayCost);
+            if (debtEl) debtEl.textContent = formatRupiah(unpaidDebt);
+
+            if (topEl) {
+                const counts = {};
+                transactions.forEach(tx => {
+                    const key = tx.category || 'Lainnya';
+                    counts[key] = (counts[key] || 0) + 1;
+                });
+                const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+                if (sorted.length === 0) {
+                    topEl.innerHTML = '<p>Belum ada data transaksi.</p>';
+                } else {
+                    const maxVal = sorted[0][1];
+                    topEl.innerHTML = sorted.map(([name, cnt]) => {
+                        const pct = Math.max(10, Math.round((cnt / maxVal) * 100));
+                        return `
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs">
+                                    <span class="font-semibold text-slate-700">${escapeHtml(name)}</span>
+                                    <span class="font-bold text-blue-600">${cnt}x</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-500 rounded-full" style="width:${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
             }
         }
 
         function renderApp() {
-            const filterMonth = document.getElementById('filter-month')?.value || '';
-            const search = document.getElementById('filter-search').value.toLowerCase();
-            const filterDate = document.getElementById('filter-date').value;
-            const filterCat = document.getElementById('filter-category').value;
+            const today = getIndonesiaDate();
+            const filterMonthEl = document.getElementById('filter-month');
+            const filterMonth = filterMonthEl ? filterMonthEl.value : getIndonesiaMonth();
+            const search = (document.getElementById('filter-search')?.value || '').toLowerCase();
+            const filterDate = document.getElementById('filter-date')?.value || '';
+            const filterCat = document.getElementById('filter-category')?.value || 'Semua';
 
-            const filtered = transactions.filter(tx => {
-                const matchMonth = !filterMonth || (tx.date || '').startsWith(filterMonth);
-                const matchSearch = (tx.category || '').toLowerCase().includes(search);
-                const matchDate = !filterDate || tx.date === filterDate;
-                const matchCat = filterCat === 'Semua' || tx.category === filterCat;
-                return matchMonth && matchSearch && matchDate && matchCat;
-            });
-
-            // Hitung Total Transaksi & Laba Bersih khusus HARI INI (reset otomatis setiap pukul 00:00 WIB)
-            const todayWIB = getIndonesiaDate();
-            const todayTransactions = transactions.filter(tx => tx.date === todayWIB);
+            // Ringkasan Harian (reset setiap pukul 00:00 WIB)
+            const todayTransactions = transactions.filter(tx => tx.date === today);
             let todayProfit = 0;
             todayTransactions.forEach(tx => {
                 if (tx.payment !== 'Belum Lunas') {
@@ -1221,6 +1225,17 @@
 
             document.getElementById('summary-count').textContent = todayTransactions.length;
             document.getElementById('summary-profit').textContent = formatRupiah(todayProfit);
+
+            // Filter Riwayat (berlaku 1 bulan penuh sesuai filter bulan aktif)
+            const filtered = transactions.filter(tx => {
+                const matchMonth = !filterMonth || (tx.date || '').startsWith(filterMonth);
+                const combined = `${tx.category || ''} ${tx.bank || ''}`.toLowerCase();
+                const matchSearch = combined.includes(search);
+                const matchDate = !filterDate || tx.date === filterDate;
+                const matchCat = filterCat === 'Semua' || tx.category === filterCat;
+                return matchMonth && matchSearch && matchDate && matchCat;
+            });
+
             document.getElementById('stat-count').textContent = filtered.length;
 
             const tbody = document.getElementById('transaction-table-body');
@@ -1463,7 +1478,6 @@
                 });
             });
 
-            // Auto-scroll halus saat pengguna mengetuk/fokus ke kolom form di HP
             document.querySelectorAll('#transaction-form input, #transaction-form select, #stock-form input, #stock-form select, #debt-form input, #debt-form select').forEach(el => {
                 el.addEventListener('focus', () => {
                     setTimeout(() => {
@@ -1471,6 +1485,8 @@
                     }, 120);
                 });
             });
+
+            document.getElementById('filter-month').addEventListener('change', renderApp);
             document.getElementById('filter-search').addEventListener('input', renderApp);
             document.getElementById('filter-date').addEventListener('change', renderApp);
             document.getElementById('filter-category').addEventListener('change', renderApp);
@@ -1606,7 +1622,7 @@
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            const today = new Date().toISOString().split('T')[0];
+            const today = getIndonesiaDate();
             a.href = url;
             a.download = `Backup_Kasir_Kios_${today}.json`;
             document.body.appendChild(a);
@@ -1652,13 +1668,13 @@
                 `"${tx.payment}"`
             ]);
 
-            const csvContent = 'data:text/csv;charset=utf-8,' 
-                + headers.join(',') + '\n' 
+            const csvContent = 'data:text/csv;charset=utf-8,'
+                + headers.join(',') + '\n'
                 + rows.map(r => r.join(',')).join('\n');
 
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement('a');
-            const today = new Date().toISOString().split('T')[0];
+            const today = getIndonesiaDate();
             link.setAttribute('href', encodedUri);
             link.setAttribute('download', `Rekap_Kasir_Kios_${today}.csv`);
             document.body.appendChild(link);
@@ -1685,3 +1701,4 @@
     </script>
 </body>
 </html>
+```
