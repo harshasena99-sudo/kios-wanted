@@ -1264,13 +1264,13 @@
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${escapeHtml(tx.payment)}</span>
                         </td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
-                            ${currentRole === 'admin' ? `
                             <button onclick="editTransaction('${tx.id}')" title="Edit" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
+                            ${currentRole === 'admin' ? `
                             <button onclick="deleteTransaction('${tx.id}')" title="Hapus" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition ml-1">
                                 <i class="fa-solid fa-trash"></i>
-                            </button>` : '<span class="text-[11px] text-slate-400">-</span>'}
+                            </button>` : ''}
                         </td>
                     `;
                     tbody.appendChild(tr);
@@ -1278,6 +1278,22 @@
             }
             renderHomeSummary();
         }
+
+        window.toggleDebtStatus = function(id) {
+            const debt = debts.find(d => d.id === id);
+            if (!debt) return;
+            debt.status = debt.status === 'Lunas' ? 'Belum Lunas' : 'Lunas';
+            saveDebts();
+            renderDebts();
+            showToast(debt.status === 'Lunas' ? 'Hutang ditandai Lunas!' : 'Status dikembalikan ke Belum Lunas.');
+        };
+
+        window.deleteDebtItem = function(id) {
+            debts = debts.filter(d => d.id !== id);
+            saveDebts();
+            renderDebts();
+            showToast('Catatan hutang dihapus.');
+        };
 
         function formatRupiah(num) {
             const val = Number(num) || 0;
@@ -1429,22 +1445,6 @@
             }
             renderHomeSummary();
         }
-
-        window.toggleDebtStatus = function(id) {
-            const debt = debts.find(d => d.id === id);
-            if (!debt) return;
-            debt.status = debt.status === 'Lunas' ? 'Belum Lunas' : 'Lunas';
-            saveDebts();
-            renderDebts();
-            showToast(debt.status === 'Lunas' ? 'Hutang ditandai Lunas!' : 'Status dikembalikan ke Belum Lunas.');
-        };
-
-        window.deleteDebtItem = function(id) {
-            debts = debts.filter(d => d.id !== id);
-            saveDebts();
-            renderDebts();
-            showToast('Catatan hutang dihapus.');
-        };
 
         function setupEventListeners() {
             document.getElementById('login-form').addEventListener('submit', e => {
