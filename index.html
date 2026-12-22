@@ -207,9 +207,18 @@
                     </div>
 
                     <!-- Sub-opsi Dinamis (Bank / E-Wallet / Provider / PPOB) -->
-                    <div id="bank-fields" class="hidden bg-blue-50/70 p-3 rounded-xl border border-blue-100">
-                        <label for="tx-bank" id="tx-suboption-label" class="block text-xs font-medium text-blue-800 mb-1">Pilih Opsi</label>
-                        <select id="tx-bank" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition"></select>
+                    <div id="bank-fields" class="hidden bg-blue-50/70 p-3 rounded-xl border border-blue-100 space-y-3">
+                        <div id="ewallet-type-wrapper" class="hidden">
+                            <label for="tx-ewallet-type" class="block text-xs font-medium text-blue-800 mb-1">Pilih Jenis E-Wallet</label>
+                            <select id="tx-ewallet-type" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
+                                <option value="Top Up">Top Up</option>
+                                <option value="Tarik Tunai">Tarik Tunai</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="tx-bank" id="tx-suboption-label" class="block text-xs font-medium text-blue-800 mb-1">Pilih Opsi</label>
+                            <select id="tx-bank" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition"></select>
+                        </div>
                     </div>
 
                     <!-- Pilihan Barang (Otomatis Muncul untuk Penjualan Aksesoris) -->
@@ -1190,6 +1199,7 @@
             const bankBox = document.getElementById('bank-fields');
             const bankSelect = document.getElementById('tx-bank');
             const subLabel = document.getElementById('tx-suboption-label');
+            const ewalletTypeWrapper = document.getElementById('ewallet-type-wrapper');
 
             if (cat === 'Penjualan Aksesoris') {
                 accBox.classList.remove('hidden');
@@ -1197,6 +1207,14 @@
                 setTimeout(() => accBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
             } else {
                 accBox.classList.add('hidden');
+            }
+
+            if (ewalletTypeWrapper) {
+                if (cat === 'Top Up E-Wallet') {
+                    ewalletTypeWrapper.classList.remove('hidden');
+                } else {
+                    ewalletTypeWrapper.classList.add('hidden');
+                }
             }
 
             const subConfig = SUB_OPTIONS_MAP[cat];
@@ -1226,7 +1244,11 @@
             const editId = document.getElementById('edit-id').value;
             const date = document.getElementById('tx-date').value;
             const category = document.getElementById('tx-category').value;
-            const bank = SUB_OPTIONS_MAP[category] ? document.getElementById('tx-bank').value : '';
+            let bank = SUB_OPTIONS_MAP[category] ? document.getElementById('tx-bank').value : '';
+            if (category === 'Top Up E-Wallet') {
+                const ewType = document.getElementById('tx-ewallet-type')?.value || 'Top Up';
+                bank = `${ewType} - ${bank}`;
+            }
             const cost = parseNumberInput(document.getElementById('tx-cost').value);
             const sell = parseNumberInput(document.getElementById('tx-sell').value);
             const payment = document.getElementById('tx-payment').value;
@@ -1320,7 +1342,14 @@
             document.getElementById('tx-category').value = tx.category;
             toggleAccessoryFields();
             if (tx.bank && SUB_OPTIONS_MAP[tx.category]) {
-                document.getElementById('tx-bank').value = tx.bank;
+                if (tx.category === 'Top Up E-Wallet' && tx.bank.includes(' - ')) {
+                    const [ewType, ewName] = tx.bank.split(' - ');
+                    const ewTypeEl = document.getElementById('tx-ewallet-type');
+                    if (ewTypeEl) ewTypeEl.value = ewType;
+                    document.getElementById('tx-bank').value = ewName;
+                } else {
+                    document.getElementById('tx-bank').value = tx.bank;
+                }
             }
             if (tx.stockId) {
                 document.getElementById('tx-stock-item').value = tx.stockId;
