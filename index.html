@@ -734,6 +734,45 @@
         </div>
     </div>
 
+    <!-- Modal Detail Layanan Terlaris -->
+    <div id="service-detail-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="if (event.target === this) closeServiceDetailModal()">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 space-y-4 max-h-[85vh] flex flex-col">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 shrink-0">
+                <div class="min-w-0">
+                    <h3 id="service-detail-title" class="text-base font-bold text-slate-800 truncate">-</h3>
+                    <p id="service-detail-period" class="text-xs text-slate-500">-</p>
+                </div>
+                <button type="button" onclick="closeServiceDetailModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs shrink-0">
+                <div class="bg-blue-50 rounded-2xl p-3">
+                    <p class="text-[11px] text-blue-600">Total Transaksi</p>
+                    <p id="service-detail-count" class="text-base font-extrabold text-blue-700 mt-0.5">0x</p>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl p-3">
+                    <p class="text-[11px] text-emerald-600">Total Laba (Lunas)</p>
+                    <p id="service-detail-profit" class="text-base font-extrabold text-emerald-700 mt-0.5">Rp 0</p>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-3">
+                    <p class="text-[11px] text-slate-500">Total Modal</p>
+                    <p id="service-detail-cost" class="text-sm font-bold text-slate-700 mt-0.5">Rp 0</p>
+                </div>
+                <div class="bg-slate-50 rounded-2xl p-3">
+                    <p class="text-[11px] text-slate-500">Total Penjualan</p>
+                    <p id="service-detail-sell" class="text-sm font-bold text-slate-800 mt-0.5">Rp 0</p>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto space-y-2 pr-1">
+                <p class="text-xs font-bold text-slate-700">Rincian Jenis / Sub-opsi</p>
+                <div id="service-detail-breakdown" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Pengaturan Admin -->
     <div id="settings-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
@@ -1370,7 +1409,7 @@
             });
         }
 
-        function renderTopServicesList(txList, targetElId, emptyText) {
+        function renderTopServicesList(txList, targetElId, emptyText, period = 'today') {
             const targetEl = document.getElementById(targetElId);
             if (!targetEl) return;
             const counts = {};
@@ -1385,20 +1424,84 @@
                 const maxVal = sorted[0][1];
                 targetEl.innerHTML = sorted.map(([name, cnt]) => {
                     const pct = Math.max(10, Math.round((cnt / maxVal) * 100));
+                    const safeName = escapeHtml(name);
                     return `
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-xs">
-                                <span class="font-semibold text-slate-700">${escapeHtml(name)}</span>
-                                <span class="font-bold text-blue-600">${cnt}x</span>
+                        <button type="button" onclick="openServiceDetailModal('${safeName.replace(/'/g, "\\'")}', '${period}')" class="w-full text-left space-y-1 p-1.5 -mx-1.5 rounded-xl hover:bg-blue-50/70 active:scale-[0.99] transition">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-semibold text-slate-700">${safeName}</span>
+                                <span class="font-bold text-blue-600 flex items-center gap-1">${cnt}x <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></span>
                             </div>
                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                                 <div class="h-full bg-blue-500 rounded-full" style="width:${pct}%"></div>
                             </div>
-                        </div>
+                        </button>
                     `;
                 }).join('');
             }
         }
+
+        window.openServiceDetailModal = function(category, period) {
+            const today = getIndonesiaDate();
+            const monthlyEl = document.getElementById('monthly-filter');
+            const filterMonth = monthlyEl && monthlyEl.value ? monthlyEl.value : getIndonesiaMonth();
+
+            const list = transactions.filter(tx => {
+                if ((tx.category || 'Lainnya') !== category) return false;
+                if (period === 'today') return tx.date === today;
+                return (tx.date || '').startsWith(filterMonth);
+            });
+
+            let totalCost = 0;
+            let totalSell = 0;
+            let totalProfit = 0;
+            const breakdown = {};
+
+            list.forEach(tx => {
+                const cost = tx.cost || 0;
+                const sell = tx.sell || 0;
+                const profit = tx.payment !== 'Belum Lunas' ? (sell - cost) : 0;
+                totalCost += cost;
+                totalSell += sell;
+                totalProfit += profit;
+
+                const subKey = tx.bank && tx.bank.trim() ? tx.bank.trim() : 'Umum / Tanpa Sub-opsi';
+                if (!breakdown[subKey]) {
+                    breakdown[subKey] = { count: 0, sell: 0, profit: 0 };
+                }
+                breakdown[subKey].count += 1;
+                breakdown[subKey].sell += sell;
+                breakdown[subKey].profit += profit;
+            });
+
+            document.getElementById('service-detail-title').textContent = category;
+            document.getElementById('service-detail-period').textContent = period === 'today' ? `Hari Ini (${formatIndoDateHeading(today)})` : `Bulan ${filterMonth}`;
+            document.getElementById('service-detail-count').textContent = `${list.length}x`;
+            document.getElementById('service-detail-profit').textContent = formatRupiah(totalProfit);
+            document.getElementById('service-detail-cost').textContent = formatRupiah(totalCost);
+            document.getElementById('service-detail-sell').textContent = formatRupiah(totalSell);
+
+            const breakdownEl = document.getElementById('service-detail-breakdown');
+            const entries = Object.entries(breakdown).sort((a, b) => b[1].count - a[1].count);
+            if (entries.length === 0) {
+                breakdownEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Tidak ada rincian.</p>';
+            } else {
+                breakdownEl.innerHTML = entries.map(([subName, info]) => `
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-slate-700 truncate">${escapeHtml(subName)}</p>
+                            <p class="text-[11px] text-slate-400">${info.count}x transaksi • Laba ${formatRupiah(info.profit)}</p>
+                        </div>
+                        <span class="font-bold text-slate-800 whitespace-nowrap">${formatRupiah(info.sell)}</span>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('service-detail-modal').classList.remove('hidden');
+        };
+
+        window.closeServiceDetailModal = function() {
+            document.getElementById('service-detail-modal').classList.add('hidden');
+        };
 
         function renderHomeSummary() {
             const today = getIndonesiaDate();
@@ -1427,7 +1530,7 @@
             if (costEl) costEl.textContent = formatRupiah(todayCost);
             if (debtEl) debtEl.textContent = formatRupiah(unpaidDebt);
 
-            renderTopServicesList(todayTx, 'home-top-services', 'Belum ada transaksi hari ini.');
+            renderTopServicesList(todayTx, 'home-top-services', 'Belum ada transaksi hari ini.', 'today');
         }
 
         function renderApp() {
@@ -1747,7 +1850,7 @@
             if (expEl) expEl.textContent = formatRupiah(totalExpense);
             if (netEl) netEl.textContent = formatRupiah(netProfit);
 
-            renderTopServicesList(monthTx, 'monthly-top-services', 'Belum ada data transaksi bulan ini.');
+            renderTopServicesList(monthTx, 'monthly-top-services', 'Belum ada data transaksi bulan ini.', 'month');
 
             const tbody = document.getElementById('monthly-daily-body');
             if (!tbody) return;
