@@ -61,24 +61,24 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-28 sm:pb-0">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-24 sm:pb-0">
 
     <!-- 2. Sticky Blue Header (WIB real-time + Sync Dot + Logout) -->
     <header class="bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center gap-2">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                <button id="open-drawer-btn" type="button" onclick="openDrawer()" class="bg-white/20 hover:bg-white/30 active:scale-95 w-10 h-10 rounded-xl flex items-center justify-center transition shrink-0" aria-label="Buka Menu">
-                    <i class="fa-solid fa-bars text-lg"></i>
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-2.5 flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+                <button id="open-drawer-btn" type="button" onclick="openDrawer()" class="bg-white/20 hover:bg-white/30 active:scale-95 w-9 h-9 rounded-xl flex items-center justify-center transition shrink-0" aria-label="Buka Menu">
+                    <i class="fa-solid fa-bars text-base"></i>
                 </button>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <h1 id="header-store-name" class="text-sm sm:text-xl font-bold leading-tight whitespace-nowrap">Rekap Transaksi</h1>
                         <span id="header-role-badge" class="hidden text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-white/20 text-white shrink-0">Kasir</span>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-blue-100 truncate">Jasa Transfer, Pulsa &amp; Paket Data</p>
+                    <p class="text-[10px] sm:text-xs text-blue-100 truncate">Jasa Transfer, Pulsa &amp; Paket Data</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
                 <div class="text-right">
                     <p id="current-date" class="text-[10px] sm:text-sm font-medium leading-tight whitespace-nowrap"></p>
                     <p class="text-[10px] sm:text-xs text-blue-100 flex items-center justify-end gap-1 font-mono whitespace-nowrap">
@@ -86,8 +86,8 @@
                         <span id="current-clock">00:00:00 WIB</span>
                     </p>
                 </div>
-                <button type="button" onclick="logout()" title="Keluar / Ganti Akun" class="bg-white/15 hover:bg-white/25 active:scale-95 w-9 h-9 rounded-xl flex items-center justify-center transition shrink-0" aria-label="Keluar">
-                    <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                <button type="button" onclick="logout()" title="Keluar / Ganti Akun" class="bg-white/15 hover:bg-white/25 active:scale-95 w-8 h-8 rounded-xl flex items-center justify-center transition shrink-0" aria-label="Keluar">
+                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
                 </button>
             </div>
         </div>
@@ -96,53 +96,53 @@
     <!-- 3. Overlay & Side Drawer -->
     <div id="drawer-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden" onclick="closeDrawer()"></div>
     <aside id="side-drawer" class="fixed top-0 left-0 h-full w-72 max-w-[85vw] bg-white z-50 shadow-2xl transform -translate-x-full drawer-transition flex flex-col">
-        <div class="bg-blue-600 text-white p-5 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-                    <i class="fa-solid fa-cash-register text-lg"></i>
+        <div class="bg-blue-600 text-white p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-cash-register text-base"></i>
                 </div>
                 <div>
-                    <h2 id="drawer-store-name" class="font-bold text-base leading-tight">Kasir Kios</h2>
+                    <h2 id="drawer-store-name" class="font-bold text-sm leading-tight">Kasir Kios</h2>
                     <p id="drawer-role-text" class="text-[11px] text-blue-100">Menu Navigasi</p>
                 </div>
             </div>
             <button type="button" onclick="closeDrawer()" class="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center" aria-label="Tutup Menu">
-                <i class="fa-solid fa-xmark text-lg"></i>
+                <i class="fa-solid fa-xmark text-base"></i>
             </button>
         </div>
-        <nav class="flex-1 overflow-y-auto p-3 space-y-1">
-            <button type="button" onclick="switchTab('home'); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+        <nav class="flex-1 overflow-y-auto p-2.5 space-y-0.5">
+            <button type="button" onclick="switchTab('home'); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-house w-5 text-center text-blue-500"></i> Beranda
             </button>
-            <button type="button" onclick="goToRecordTransaction(); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+            <button type="button" onclick="goToRecordTransaction(); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-cash-register w-5 text-center text-blue-500"></i> Catat Transaksi
             </button>
-            <button type="button" onclick="switchTab('history'); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+            <button type="button" onclick="switchTab('history'); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-clock-rotate-left w-5 text-center text-blue-500"></i> Aktivitas &amp; Riwayat
             </button>
-            <button type="button" onclick="switchTab('stock'); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+            <button type="button" onclick="switchTab('stock'); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-boxes-stacked w-5 text-center text-blue-500"></i> Stok Barang
             </button>
-            <button type="button" onclick="switchTab('debt'); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+            <button type="button" onclick="switchTab('debt'); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-book w-5 text-center text-rose-500"></i> Catatan Hutang / Kasbon
             </button>
-            <button type="button" onclick="switchTab('expense'); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+            <button type="button" onclick="switchTab('expense'); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-wallet w-5 text-center text-amber-500"></i> Pengeluaran Toko
             </button>
-            <button type="button" onclick="switchTab('closing'); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+            <button type="button" onclick="switchTab('closing'); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-scale-balanced w-5 text-center text-indigo-600"></i> Tutup Buku / Rekap Kas
             </button>
-            <button type="button" onclick="switchTab('monthly'); closeDrawer();" class="admin-only w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
+            <button type="button" onclick="switchTab('monthly'); closeDrawer();" class="admin-only w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
                 <i class="fa-solid fa-chart-pie w-5 text-center text-emerald-600"></i> Laba Bulanan (Admin)
             </button>
-            <div class="border-t border-slate-100 my-2 pt-2">
-                <button type="button" onclick="exportToCSV(); closeDrawer();" class="admin-only w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-emerald-700 hover:bg-emerald-50 transition">
+            <div class="border-t border-slate-100 my-1.5 pt-1.5">
+                <button type="button" onclick="exportToCSV(); closeDrawer();" class="admin-only w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-medium text-emerald-700 hover:bg-emerald-50 transition">
                     <i class="fa-solid fa-file-excel w-5 text-center"></i> Ekspor Excel (CSV)
                 </button>
-                <button type="button" onclick="openSettingsModal(); closeDrawer();" class="admin-only w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition">
+                <button type="button" onclick="openSettingsModal(); closeDrawer();" class="admin-only w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100 transition">
                     <i class="fa-solid fa-gear w-5 text-center text-slate-500"></i> Pengaturan Admin
                 </button>
-                <button type="button" onclick="logout(); closeDrawer();" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition">
+                <button type="button" onclick="logout(); closeDrawer();" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-medium text-red-600 hover:bg-red-50 transition">
                     <i class="fa-solid fa-right-from-bracket w-5 text-center"></i> Keluar / Ganti Akun
                 </button>
             </div>
@@ -150,73 +150,73 @@
     </aside>
 
     <!-- Konten Utama -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-8 sm:py-6 space-y-4 sm:space-y-6">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-2.5 sm:px-5 lg:px-8 pt-2 pb-4 sm:py-4 space-y-2.5 sm:space-y-4">
 
         <!-- 5. BERANDA (#tab-content-home) -->
-        <section id="tab-content-home" class="space-y-4 tab-animate">
-            <div class="bg-gradient-to-br from-blue-600 to-blue-500 text-white rounded-3xl p-5 shadow-md space-y-3">
+        <section id="tab-content-home" class="space-y-2.5 tab-animate">
+            <div class="bg-gradient-to-br from-blue-600 to-blue-500 text-white rounded-2xl p-3.5 shadow-md space-y-2.5">
                 <div>
-                    <p class="text-xs font-medium text-blue-100">Performa Toko</p>
-                    <h2 class="text-xl font-extrabold">Ringkasan Penjualan</h2>
+                    <p class="text-[11px] font-medium text-blue-100">Performa Toko</p>
+                    <h2 class="text-lg font-extrabold leading-tight">Ringkasan Penjualan</h2>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white/15 rounded-2xl p-3.5">
-                        <p class="text-[11px] text-blue-100">Transaksi Hari Ini</p>
-                        <p id="home-today-count" class="text-xl font-extrabold mt-0.5">0</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-white/15 rounded-xl p-2.5">
+                        <p class="text-[10px] text-blue-100">Transaksi Hari Ini</p>
+                        <p id="home-today-count" class="text-lg font-extrabold mt-0.5">0</p>
                     </div>
-                    <div class="bg-white/15 rounded-2xl p-3.5">
-                        <p class="text-[11px] text-blue-100">Laba Hari Ini</p>
-                        <p id="home-today-profit" class="text-xl font-extrabold mt-0.5">Rp 0</p>
+                    <div class="bg-white/15 rounded-xl p-2.5">
+                        <p class="text-[10px] text-blue-100">Laba Hari Ini</p>
+                        <p id="home-today-profit" class="text-lg font-extrabold mt-0.5">Rp 0</p>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-                <button type="button" onclick="switchTab('expense')" class="text-left bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-amber-200 transition">
-                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
-                        <i class="fa-solid fa-wallet"></i>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="switchTab('expense')" class="text-left bg-white rounded-2xl p-3 shadow-sm border border-slate-100 hover:border-amber-200 transition">
+                    <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-1.5">
+                        <i class="fa-solid fa-wallet text-sm"></i>
                     </div>
-                    <p class="text-[11px] font-medium text-slate-500">Dana Keluar Hari Ini</p>
-                    <p id="home-today-cost" class="text-base font-extrabold text-slate-800 mt-0.5">Rp 0</p>
+                    <p class="text-[10px] font-medium text-slate-500">Dana Keluar Hari Ini</p>
+                    <p id="home-today-cost" class="text-sm font-extrabold text-slate-800 mt-0.5">Rp 0</p>
                 </button>
-                <button type="button" onclick="switchTab('debt')" class="text-left bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hover:border-rose-200 transition">
-                    <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-2">
-                        <i class="fa-solid fa-book"></i>
+                <button type="button" onclick="switchTab('debt')" class="text-left bg-white rounded-2xl p-3 shadow-sm border border-slate-100 hover:border-rose-200 transition">
+                    <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-1.5">
+                        <i class="fa-solid fa-book text-sm"></i>
                     </div>
-                    <p class="text-[11px] font-medium text-slate-500">Hutang Belum Lunas</p>
-                    <p id="home-unpaid-debt" class="text-base font-extrabold text-rose-600 mt-0.5">Rp 0</p>
+                    <p class="text-[10px] font-medium text-slate-500">Hutang Belum Lunas</p>
+                    <p id="home-unpaid-debt" class="text-sm font-extrabold text-rose-600 mt-0.5">Rp 0</p>
                 </button>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
-                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 space-y-2">
+                <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                     <i class="fa-solid fa-chart-simple text-blue-600"></i> Layanan Terlaris Hari Ini
                 </h3>
-                <div id="home-top-services" class="space-y-2.5 text-xs text-slate-500">
+                <div id="home-top-services" class="space-y-1.5 text-xs text-slate-500">
                     <p>Belum ada transaksi hari ini.</p>
                 </div>
             </div>
         </section>
 
         <!-- 6. CATAT TRANSAKSI (#tab-content-tx) -->
-        <div id="tab-content-tx" class="hidden space-y-4">
-            <section id="tx-form-section" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6 scroll-mt-20">
-                <div class="flex flex-col items-center justify-center mb-4 gap-1.5">
-                    <h3 class="text-lg font-bold text-slate-800 text-center">Catat Transaksi</h3>
-                    <span id="form-mode-badge" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">Mode Edit</span>
+        <div id="tab-content-tx" class="hidden space-y-2.5">
+            <section id="tx-form-section" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4 scroll-mt-20">
+                <div class="flex flex-col items-center justify-center mb-2.5 gap-1">
+                    <h3 class="text-base font-bold text-slate-800 text-center">Catat Transaksi</h3>
+                    <span id="form-mode-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Mode Edit</span>
                 </div>
 
-                <form id="transaction-form" class="space-y-4">
+                <form id="transaction-form" class="space-y-2.5">
                     <input type="hidden" id="edit-id">
 
                     <div>
-                        <label for="tx-date" class="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
-                        <input type="date" id="tx-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                        <label for="tx-date" class="block text-xs font-medium text-slate-700 mb-1">Tanggal</label>
+                        <input type="date" id="tx-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
                     </div>
 
                     <div>
-                        <label for="tx-category" class="block text-sm font-medium text-slate-700 mb-1">Jenis Layanan</label>
-                        <select id="tx-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-bold bg-white transition">
+                        <label for="tx-category" class="block text-xs font-medium text-slate-700 mb-1">Jenis Layanan</label>
+                        <select id="tx-category" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm font-bold bg-white transition">
                             <option value="Transfer Bank" class="font-bold">1. Jasa Transfer Bank</option>
                             <option value="Tarik Tunai" class="font-bold">2. Tarik Tunai / Gesek</option>
                             <option value="Top Up E-Wallet" class="font-bold">3. Top Up E-Wallet (Dana/OVO/Gopay)</option>
@@ -229,7 +229,7 @@
                     </div>
 
                     <!-- Opsi Khusus E-Wallet: Top Up / Tarik Tunai -->
-                    <div id="ewallet-type-fields" class="hidden bg-blue-50/70 p-3 rounded-xl border border-blue-100 scroll-mt-24">
+                    <div id="ewallet-type-fields" class="hidden bg-blue-50/70 p-2.5 rounded-xl border border-blue-100 scroll-mt-24">
                         <label for="tx-ewallet-type" class="block text-xs font-medium text-blue-800 mb-1">Jenis Transaksi E-Wallet</label>
                         <select id="tx-ewallet-type" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
                             <option value="Top Up">Top Up</option>
@@ -238,14 +238,14 @@
                     </div>
 
                     <!-- Dynamic Bank / E-Wallet / Provider / PPOB + Manual -->
-                    <div id="note-group" class="bg-blue-50/70 p-3 rounded-xl border border-blue-100 space-y-2 scroll-mt-24">
+                    <div id="note-group" class="bg-blue-50/70 p-2.5 rounded-xl border border-blue-100 space-y-1.5 scroll-mt-24">
                         <label for="tx-bank" id="tx-suboption-label" class="block text-xs font-medium text-blue-800">Pilih Bank Tujuan</label>
                         <select id="tx-bank" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition"></select>
                         <input type="text" id="tx-note-manual" placeholder="Tulis keterangan manual..." class="hidden w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
                     </div>
 
                     <!-- Pilihan Barang (Otomatis untuk Penjualan Aksesoris) -->
-                    <div id="accessory-fields" class="hidden space-y-3 bg-blue-50/70 p-3 rounded-xl border border-blue-100 scroll-mt-24">
+                    <div id="accessory-fields" class="hidden space-y-2 bg-blue-50/70 p-2.5 rounded-xl border border-blue-100 scroll-mt-24">
                         <div>
                             <label for="tx-stock-item" class="block text-xs font-medium text-blue-800 mb-1">Pilih Barang dari Stok</label>
                             <select id="tx-stock-item" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
@@ -258,133 +258,133 @@
                         </div>
                     </div>
 
-                    <div id="nominal-group" class="grid grid-cols-2 gap-3 scroll-mt-24">
+                    <div id="nominal-group" class="grid grid-cols-2 gap-2.5 scroll-mt-24">
                         <div>
-                            <label for="tx-cost" class="block text-sm font-medium text-slate-700 mb-1">Modal (Rp)</label>
-                            <input type="text" inputmode="numeric" id="tx-cost" placeholder="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
+                            <label for="tx-cost" class="block text-xs font-medium text-slate-700 mb-1">Modal (Rp)</label>
+                            <input type="text" inputmode="numeric" id="tx-cost" placeholder="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
                         </div>
                         <div>
-                            <label for="tx-sell" class="block text-sm font-medium text-slate-700 mb-1">Harga Jual (Rp)</label>
-                            <input type="text" inputmode="numeric" id="tx-sell" placeholder="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
+                            <label for="tx-sell" class="block text-xs font-medium text-slate-700 mb-1">Harga Jual (Rp)</label>
+                            <input type="text" inputmode="numeric" id="tx-sell" placeholder="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
                         </div>
                     </div>
 
-                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex justify-between items-center">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex justify-between items-center">
                         <span class="text-xs font-medium text-emerald-700">Estimasi Laba / Admin:</span>
                         <span id="profit-preview" class="text-sm font-bold text-emerald-700">Rp 0</span>
                     </div>
 
                     <div>
-                        <label for="tx-payment" class="block text-sm font-medium text-slate-700 mb-1">Status Pembayaran</label>
-                        <select id="tx-payment" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white transition">
+                        <label for="tx-payment" class="block text-xs font-medium text-slate-700 mb-1">Status Pembayaran</label>
+                        <select id="tx-payment" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white transition">
                             <option value="Tunai">Tunai</option>
                             <option value="QRIS / Transfer">QRIS / Transfer</option>
                             <option value="Belum Lunas">Belum Lunas</option>
                         </select>
                     </div>
 
-                    <div class="flex gap-2 pt-2">
-                        <button type="submit" id="btn-submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                    <div class="flex gap-2 pt-1">
+                        <button type="submit" id="btn-submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-save"></i>
                             <span>Simpan Transaksi</span>
                         </button>
-                        <button type="button" id="btn-cancel-edit" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 px-4 rounded-xl transition text-sm">
+                        <button type="button" id="btn-cancel-edit" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2 px-3 rounded-xl transition text-sm">
                             Batal
                         </button>
                     </div>
                 </form>
             </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex items-center gap-4">
-                    <div class="bg-blue-50 text-blue-600 p-3.5 rounded-2xl">
-                        <i class="fa-solid fa-receipt text-xl"></i>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3 flex items-center gap-3">
+                    <div class="bg-blue-50 text-blue-600 p-2.5 rounded-xl">
+                        <i class="fa-solid fa-receipt text-base"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-slate-500">Total Transaksi (Hari Ini)</p>
-                        <h4 id="summary-count" class="text-xl font-bold text-slate-800">0</h4>
+                        <p class="text-[11px] font-medium text-slate-500">Total Transaksi (Hari Ini)</p>
+                        <h4 id="summary-count" class="text-lg font-bold text-slate-800">0</h4>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex items-center gap-4">
-                    <div class="bg-emerald-50 text-emerald-600 p-3.5 rounded-2xl">
-                        <i class="fa-solid fa-chart-line text-xl"></i>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3 flex items-center gap-3">
+                    <div class="bg-emerald-50 text-emerald-600 p-2.5 rounded-xl">
+                        <i class="fa-solid fa-chart-line text-base"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-slate-500">Total Laba Bersih (Lunas)</p>
-                        <h4 id="summary-profit" class="text-xl font-bold text-emerald-600">Rp 0</h4>
+                        <p class="text-[11px] font-medium text-slate-500">Total Laba Bersih (Lunas)</p>
+                        <h4 id="summary-profit" class="text-lg font-bold text-emerald-600">Rp 0</h4>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- 8. AKTIVITAS (#tab-content-history) -->
-        <section id="tab-content-history" class="hidden space-y-4">
-            <div class="bg-blue-600 text-white rounded-3xl p-4 sm:p-5 shadow-md space-y-3">
+        <section id="tab-content-history" class="hidden space-y-2.5">
+            <div class="bg-blue-600 text-white rounded-2xl p-3 sm:p-4 shadow-md space-y-2">
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-lg font-bold leading-tight">Aktivitas</h3>
-                        <p class="text-[11px] text-blue-100">Menampilkan <strong id="stat-count" class="text-white">0</strong> transaksi</p>
+                        <h3 class="text-base font-bold leading-tight">Aktivitas</h3>
+                        <p class="text-[10px] text-blue-100">Menampilkan <strong id="stat-count" class="text-white">0</strong> transaksi</p>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="exportToCSV()" class="admin-only bg-white/20 hover:bg-white/30 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
+                        <button type="button" onclick="exportToCSV()" class="admin-only bg-white/20 hover:bg-white/30 text-white text-[11px] font-semibold px-2.5 py-1 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
                             <i class="fa-solid fa-file-excel"></i> CSV
                         </button>
-                        <button type="button" onclick="openClearConfirmModal()" class="admin-only bg-red-500/80 hover:bg-red-500 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
+                        <button type="button" onclick="openClearConfirmModal()" class="admin-only bg-red-500/80 hover:bg-red-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
                             <i class="fa-solid fa-trash-can"></i> Hapus
                         </button>
                     </div>
                 </div>
 
                 <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-100 text-xs"></i>
-                    <input type="text" id="filter-search" placeholder="Cari layanan, bank, e-wallet..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white/15 border border-white/20 text-white placeholder-blue-100/80 text-xs sm:text-sm outline-none focus:bg-white/25 transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-blue-100 text-xs"></i>
+                    <input type="text" id="filter-search" placeholder="Cari layanan, bank, e-wallet..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-white/15 border border-white/20 text-white placeholder-blue-100/80 text-xs sm:text-sm outline-none focus:bg-white/25 transition">
                 </div>
 
-                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                    <button type="button" data-range="today" onclick="setHistoryRange('today')" class="history-range-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" data-range="today" onclick="setHistoryRange('today')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
                         Hari Ini
                     </button>
-                    <button type="button" data-range="7days" onclick="setHistoryRange('7days')" class="history-range-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white text-blue-700 shadow-sm">
+                    <button type="button" data-range="7days" onclick="setHistoryRange('7days')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white text-blue-700 shadow-sm">
                         7 Hari
                     </button>
-                    <button type="button" data-range="30days" onclick="setHistoryRange('30days')" class="history-range-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
+                    <button type="button" data-range="30days" onclick="setHistoryRange('30days')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
                         30 Hari
                     </button>
-                    <button type="button" data-range="all" onclick="setHistoryRange('all')" class="history-range-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
+                    <button type="button" data-range="all" onclick="setHistoryRange('all')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
                         Semua
                     </button>
                 </div>
             </div>
 
-            <div id="transaction-card-list" class="space-y-4"></div>
+            <div id="transaction-card-list" class="space-y-2.5"></div>
 
-            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-100 text-center py-12 text-slate-400">
-                <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-100 text-center py-8 text-slate-400">
+                <i class="fa-regular fa-folder-open text-3xl mb-1.5"></i>
                 <p class="text-sm font-medium">Belum ada transaksi pada rentang ini.</p>
                 <p class="text-xs">Silakan tambahkan transaksi baru melalui tombol Catat.</p>
             </div>
         </section>
 
         <!-- 9. STOK BARANG (#tab-content-stock) -->
-        <div id="tab-content-stock" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <section class="admin-only lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+        <div id="tab-content-stock" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+            <section class="admin-only lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                         <i class="fa-solid fa-box-open text-blue-600"></i>
                         <span id="stock-form-title">Tambah Stok Barang</span>
                     </h3>
                     <span id="stock-edit-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Edit</span>
                 </div>
-                <form id="stock-form" class="space-y-4">
+                <form id="stock-form" class="space-y-2.5">
                     <input type="hidden" id="stock-edit-id">
                     <div>
-                        <label for="stock-name" class="block text-sm font-medium text-slate-700 mb-1">Nama Barang / Voucher</label>
-                        <input type="text" id="stock-name" placeholder="Contoh: Voucher Tsel 10GB / Perdana XL" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                        <label for="stock-name" class="block text-xs font-medium text-slate-700 mb-1">Nama Barang / Voucher</label>
+                        <input type="text" id="stock-name" placeholder="Contoh: Voucher Tsel 10GB / Perdana XL" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                            <label for="stock-category" class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
-                            <select id="stock-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white transition">
+                            <label for="stock-category" class="block text-xs font-medium text-slate-700 mb-1">Kategori</label>
+                            <select id="stock-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm bg-white transition">
                                 <option value="Voucher Data">Voucher Data</option>
                                 <option value="Kartu Perdana">Kartu Perdana</option>
                                 <option value="Aksesoris HP">Aksesoris HP</option>
@@ -392,49 +392,49 @@
                             </select>
                         </div>
                         <div>
-                            <label for="stock-qty" class="block text-sm font-medium text-slate-700 mb-1">Jumlah Stok</label>
-                            <input type="number" id="stock-qty" min="0" value="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                            <label for="stock-qty" class="block text-xs font-medium text-slate-700 mb-1">Jumlah Stok</label>
+                            <input type="number" id="stock-qty" min="0" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
                         </div>
                     </div>
                     <div>
-                        <label for="stock-price" class="block text-sm font-medium text-slate-700 mb-1">Harga Jual Satuan (Rp)</label>
-                        <input type="text" inputmode="numeric" id="stock-price" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
+                        <label for="stock-price" class="block text-xs font-medium text-slate-700 mb-1">Harga Jual Satuan (Rp)</label>
+                        <input type="text" inputmode="numeric" id="stock-price" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
                     </div>
                     <div class="flex gap-2">
-                        <button type="submit" id="stock-submit-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                        <button type="submit" id="stock-submit-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-plus"></i>
                             <span>Simpan Barang</span>
                         </button>
-                        <button type="button" id="stock-cancel-edit" onclick="resetStockForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2.5 px-4 rounded-xl transition text-sm">
+                        <button type="button" id="stock-cancel-edit" onclick="resetStockForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2 px-3 rounded-xl transition text-sm">
                             Batal
                         </button>
                     </div>
                 </form>
             </section>
 
-            <section id="stock-table-section" class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
-                <div class="flex justify-between items-center mb-4">
+            <section id="stock-table-section" class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
+                <div class="flex justify-between items-center mb-2.5">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-800">Daftar Stok Barang</h3>
-                        <p class="text-xs text-slate-500">Total <strong id="stock-total-items" class="text-slate-800">0</strong> jenis barang tercatat</p>
+                        <h3 class="text-base font-bold text-slate-800">Daftar Stok Barang</h3>
+                        <p class="text-[11px] text-slate-500">Total <strong id="stock-total-items" class="text-slate-800">0</strong> jenis barang tercatat</p>
                     </div>
                 </div>
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
-                                <th class="py-3 px-4 font-semibold">Nama Barang</th>
-                                <th class="py-3 px-4 font-semibold">Kategori</th>
-                                <th class="py-3 px-4 font-semibold text-right">Harga Jual</th>
-                                <th class="py-3 px-4 font-semibold text-center">Sisa Stok</th>
-                                <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+                                <th class="py-2 px-2.5 font-semibold">Nama Barang</th>
+                                <th class="py-2 px-2.5 font-semibold">Kategori</th>
+                                <th class="py-2 px-2.5 font-semibold text-right">Harga Jual</th>
+                                <th class="py-2 px-2.5 font-semibold text-center">Sisa Stok</th>
+                                <th class="py-2 px-2.5 font-semibold text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="stock-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
                     </table>
                 </div>
-                <div id="stock-empty-state" class="hidden text-center py-12 text-slate-400">
-                    <i class="fa-solid fa-box-open text-4xl mb-2"></i>
+                <div id="stock-empty-state" class="hidden text-center py-8 text-slate-400">
+                    <i class="fa-solid fa-box-open text-3xl mb-1.5"></i>
                     <p class="text-sm font-medium">Belum ada data stok barang.</p>
                     <p class="text-xs">Tambahkan voucher, perdana, atau barang fisik lainnya.</p>
                 </div>
@@ -442,119 +442,119 @@
         </div>
 
         <!-- 7. TUTUP BUKU / REKAP KAS (#tab-content-closing) -->
-        <section id="tab-content-closing" class="hidden space-y-4">
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-4 sm:p-5 space-y-4">
+        <section id="tab-content-closing" class="hidden space-y-2.5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <i class="fa-solid fa-scale-balanced text-indigo-600 text-base shrink-0"></i>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-800 whitespace-nowrap">Tutup Buku / Rekap Kas</h3>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <i class="fa-solid fa-scale-balanced text-indigo-600 text-sm shrink-0"></i>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-800 whitespace-nowrap">Tutup Buku / Rekap Kas</h3>
                     </div>
-                    <input type="date" id="closing-date" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 shrink-0">
+                    <input type="date" id="closing-date" class="px-2 py-1 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 shrink-0">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3 items-stretch">
-                    <div class="rounded-2xl bg-emerald-50 p-3.5 h-full flex flex-col justify-between">
-                        <p class="text-[11px] font-semibold text-emerald-700 leading-snug">Laba Lunas</p>
-                        <p id="closing-profit" class="text-lg font-extrabold text-emerald-800 mt-1.5 whitespace-nowrap">Rp 0</p>
+                <div class="grid grid-cols-2 gap-2.5 items-stretch">
+                    <div class="rounded-xl bg-emerald-50 p-2.5 h-full flex flex-col justify-between">
+                        <p class="text-[10px] font-semibold text-emerald-700 leading-snug">Laba Lunas</p>
+                        <p id="closing-profit" class="text-base font-extrabold text-emerald-800 mt-1 whitespace-nowrap">Rp 0</p>
                     </div>
-                    <div class="rounded-2xl bg-indigo-50 p-3.5 h-full flex flex-col justify-between">
-                        <p class="text-[11px] font-semibold text-indigo-700 leading-snug whitespace-nowrap">Total Akhir (Saldo + Laci)</p>
-                        <p id="closing-total-end" class="text-lg font-extrabold text-indigo-900 mt-1.5 whitespace-nowrap">Rp 0</p>
+                    <div class="rounded-xl bg-indigo-50 p-2.5 h-full flex flex-col justify-between">
+                        <p class="text-[10px] font-semibold text-indigo-700 leading-snug whitespace-nowrap">Total Akhir (Saldo + Laci)</p>
+                        <p id="closing-total-end" class="text-base font-extrabold text-indigo-900 mt-1 whitespace-nowrap">Rp 0</p>
                     </div>
                 </div>
 
-                <div id="closing-input-group" class="grid grid-cols-2 gap-3 scroll-mt-24">
+                <div id="closing-input-group" class="grid grid-cols-2 gap-2.5 scroll-mt-24">
                     <div>
-                        <label for="closing-saldo-end" class="block text-xs font-semibold text-slate-600 mb-1.5">Total Saldo Akhir (Rp)</label>
-                        <input type="text" inputmode="numeric" id="closing-saldo-end" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-bold money-input">
+                        <label for="closing-saldo-end" class="block text-[11px] font-semibold text-slate-600 mb-1">Total Saldo Akhir (Rp)</label>
+                        <input type="text" inputmode="numeric" id="closing-saldo-end" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-bold money-input">
                     </div>
                     <div>
-                        <label for="closing-laci-end" class="block text-xs font-semibold text-slate-600 mb-1.5">Total Uang Laci (Rp)</label>
-                        <input type="text" inputmode="numeric" id="closing-laci-end" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-bold money-input">
+                        <label for="closing-laci-end" class="block text-[11px] font-semibold text-slate-600 mb-1">Total Uang Laci (Rp)</label>
+                        <input type="text" inputmode="numeric" id="closing-laci-end" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-bold money-input">
                     </div>
                 </div>
 
                 <div>
-                    <input type="text" id="closing-note" placeholder="Catatan (opsional, misal: mutasi antar aplikasi)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
+                    <input type="text" id="closing-note" placeholder="Catatan (opsional, misal: mutasi antar aplikasi)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
                 </div>
 
-                <button type="button" onclick="saveClosing()" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 transition inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                <button type="button" onclick="saveClosing()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition inline-flex items-center justify-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>Simpan Tutup Buku</span>
                 </button>
 
-                <button type="button" onclick="copyClosingText()" class="w-full py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <button type="button" onclick="copyClosingText()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                     <i class="fa-regular fa-copy shrink-0"></i>
                     <span>Salin Teks</span>
                 </button>
             </div>
 
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-4 sm:p-5 space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Riwayat Tutup Buku</h4>
-                <div id="closing-history-list" class="space-y-2.5 text-sm"></div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4 space-y-2">
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Riwayat Tutup Buku</h4>
+                <div id="closing-history-list" class="space-y-2 text-sm"></div>
             </div>
         </section>
 
         <!-- 10. HUTANG / KASBON (#tab-content-debt) -->
-        <div id="tab-content-debt" class="hidden space-y-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex items-center gap-4">
-                    <div class="bg-red-50 text-red-600 p-3.5 rounded-2xl">
-                        <i class="fa-solid fa-hand-holding-dollar text-xl"></i>
+        <div id="tab-content-debt" class="hidden space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3 flex items-center gap-3">
+                    <div class="bg-red-50 text-red-600 p-2.5 rounded-xl">
+                        <i class="fa-solid fa-hand-holding-dollar text-base"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-slate-500">Total Hutang Belum Lunas</p>
-                        <h4 id="debt-total-unpaid" class="text-xl font-bold text-red-600">Rp 0</h4>
+                        <p class="text-[11px] font-medium text-slate-500">Total Hutang Belum Lunas</p>
+                        <h4 id="debt-total-unpaid" class="text-lg font-bold text-red-600">Rp 0</h4>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex items-center gap-4">
-                    <div class="bg-emerald-50 text-emerald-600 p-3.5 rounded-2xl">
-                        <i class="fa-solid fa-circle-check text-xl"></i>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3 flex items-center gap-3">
+                    <div class="bg-emerald-50 text-emerald-600 p-2.5 rounded-xl">
+                        <i class="fa-solid fa-circle-check text-base"></i>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-slate-500">Jumlah Catatan Belum Lunas</p>
-                        <h4 id="debt-count-unpaid" class="text-xl font-bold text-slate-800">0 Orang</h4>
+                        <p class="text-[11px] font-medium text-slate-500">Jumlah Catatan Belum Lunas</p>
+                        <h4 id="debt-count-unpaid" class="text-lg font-bold text-slate-800">0 Orang</h4>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
-                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+                <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2 mb-2.5">
                         <i class="fa-solid fa-book-medical text-blue-600"></i>
                         Catat Hutang Baru
                     </h3>
-                    <form id="debt-form" class="space-y-4">
+                    <form id="debt-form" class="space-y-2.5">
                         <div>
-                            <label for="debt-date" class="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
-                            <input type="date" id="debt-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                            <label for="debt-date" class="block text-xs font-medium text-slate-700 mb-1">Tanggal</label>
+                            <input type="date" id="debt-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
                         </div>
                         <div>
-                            <label for="debt-name" class="block text-sm font-medium text-slate-700 mb-1">Nama Pelanggan</label>
-                            <input type="text" id="debt-name" placeholder="Contoh: Pak Budi / Sari" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                            <label for="debt-name" class="block text-xs font-medium text-slate-700 mb-1">Nama Pelanggan</label>
+                            <input type="text" id="debt-name" placeholder="Contoh: Pak Budi / Sari" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
                         </div>
                         <div>
-                            <label for="debt-note" class="block text-sm font-medium text-slate-700 mb-1">Keterangan (Opsional)</label>
-                            <input type="text" id="debt-note" placeholder="Contoh: Pulsa 50rb / Token 100rb" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
+                            <label for="debt-note" class="block text-xs font-medium text-slate-700 mb-1">Keterangan (Opsional)</label>
+                            <input type="text" id="debt-note" placeholder="Contoh: Pulsa 50rb / Token 100rb" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition">
                         </div>
                         <div>
-                            <label for="debt-amount" class="block text-sm font-medium text-slate-700 mb-1">Nominal Hutang (Rp)</label>
-                            <input type="text" inputmode="numeric" id="debt-amount" placeholder="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
+                            <label for="debt-amount" class="block text-xs font-medium text-slate-700 mb-1">Nominal Hutang (Rp)</label>
+                            <input type="text" inputmode="numeric" id="debt-amount" placeholder="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm transition money-input">
                         </div>
-                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-save"></i>
                             <span>Simpan Catatan Hutang</span>
                         </button>
                     </form>
                 </section>
 
-                <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+                <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2.5">
                         <div>
-                            <h3 class="text-lg font-bold text-slate-800">Daftar Hutang / Kasbon</h3>
-                            <p class="text-xs text-slate-500">Klik tombol <strong class="text-emerald-600">Lunasi</strong> jika pelanggan sudah membayar.</p>
+                            <h3 class="text-base font-bold text-slate-800">Daftar Hutang / Kasbon</h3>
+                            <p class="text-[11px] text-slate-500">Klik tombol <strong class="text-emerald-600">Lunasi</strong> jika pelanggan sudah membayar.</p>
                         </div>
-                        <select id="debt-filter-status" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <select id="debt-filter-status" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-white">
                             <option value="Semua">Semua Status</option>
                             <option value="Belum Lunas">Belum Lunas</option>
                             <option value="Lunas">Lunas</option>
@@ -564,18 +564,18 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
-                                    <th class="py-3 px-4 font-semibold">Tanggal</th>
-                                    <th class="py-3 px-4 font-semibold">Pelanggan &amp; Keterangan</th>
-                                    <th class="py-3 px-4 font-semibold text-right">Nominal</th>
-                                    <th class="py-3 px-4 font-semibold text-center">Status</th>
-                                    <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+                                    <th class="py-2 px-2.5 font-semibold">Tanggal</th>
+                                    <th class="py-2 px-2.5 font-semibold">Pelanggan &amp; Keterangan</th>
+                                    <th class="py-2 px-2.5 font-semibold text-right">Nominal</th>
+                                    <th class="py-2 px-2.5 font-semibold text-center">Status</th>
+                                    <th class="py-2 px-2.5 font-semibold text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="debt-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
                         </table>
                     </div>
-                    <div id="debt-empty-state" class="hidden text-center py-12 text-slate-400">
-                        <i class="fa-solid fa-book-open text-4xl mb-2"></i>
+                    <div id="debt-empty-state" class="hidden text-center py-8 text-slate-400">
+                        <i class="fa-solid fa-book-open text-3xl mb-1.5"></i>
                         <p class="text-sm font-medium">Belum ada catatan hutang.</p>
                         <p class="text-xs">Semua pelanggan sudah lunas atau belum ada data yang dicatat.</p>
                     </div>
@@ -584,21 +584,21 @@
         </div>
 
         <!-- 11. PENGELUARAN TOKO (#tab-content-expense) -->
-        <div id="tab-content-expense" class="hidden space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
-                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+        <div id="tab-content-expense" class="hidden space-y-2.5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+                <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2 mb-2.5">
                         <i class="fa-solid fa-wallet text-amber-500"></i>
                         Catat Pengeluaran
                     </h3>
-                    <form id="expense-form" class="space-y-4">
+                    <form id="expense-form" class="space-y-2.5">
                         <div>
-                            <label for="expense-date" class="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
-                            <input type="date" id="expense-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition">
+                            <label for="expense-date" class="block text-xs font-medium text-slate-700 mb-1">Tanggal</label>
+                            <input type="date" id="expense-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition">
                         </div>
                         <div>
-                            <label for="expense-category" class="block text-sm font-medium text-slate-700 mb-1">Kategori</label>
-                            <select id="expense-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
+                            <label for="expense-category" class="block text-xs font-medium text-slate-700 mb-1">Kategori</label>
+                            <select id="expense-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition">
                                 <option value="Beli Stok Barang & Aksesoris">Beli Stok Barang &amp; Aksesoris</option>
                                 <option value="Listrik / Air / WiFi">Listrik / Air / WiFi</option>
                                 <option value="Kuota / Pulsa Operasional">Kuota / Pulsa Operasional</option>
@@ -606,43 +606,43 @@
                             </select>
                         </div>
                         <div>
-                            <label for="expense-note" class="block text-sm font-medium text-slate-700 mb-1">Keterangan</label>
-                            <input type="text" id="expense-note" placeholder="Contoh: Beli kabel data / Bayar WiFi" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition">
+                            <label for="expense-note" class="block text-xs font-medium text-slate-700 mb-1">Keterangan</label>
+                            <input type="text" id="expense-note" placeholder="Contoh: Beli kabel data / Bayar WiFi" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition">
                         </div>
                         <div>
-                            <label for="expense-amount" class="block text-sm font-medium text-slate-700 mb-1">Nominal (Rp)</label>
-                            <input type="text" inputmode="numeric" id="expense-amount" placeholder="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition money-input">
+                            <label for="expense-amount" class="block text-xs font-medium text-slate-700 mb-1">Nominal (Rp)</label>
+                            <input type="text" inputmode="numeric" id="expense-amount" placeholder="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm transition money-input">
                         </div>
-                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 px-3 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-save"></i>
                             <span>Simpan Pengeluaran</span>
                         </button>
                     </form>
                 </section>
 
-                <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6 space-y-4">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4 space-y-2.5">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                         <div>
-                            <h3 class="text-lg font-bold text-slate-800">Riwayat Pengeluaran Toko</h3>
-                            <p class="text-xs text-slate-500">Total bulan ini: <strong id="expense-total-month" class="text-red-600">Rp 0</strong></p>
+                            <h3 class="text-base font-bold text-slate-800">Riwayat Pengeluaran Toko</h3>
+                            <p class="text-[11px] text-slate-500">Total bulan ini: <strong id="expense-total-month" class="text-red-600">Rp 0</strong></p>
                         </div>
-                        <input type="month" id="expense-filter-month" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                        <input type="month" id="expense-filter-month" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-blue-500 bg-white">
                     </div>
                     <div class="overflow-x-auto rounded-xl border border-slate-200">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
-                                    <th class="py-3 px-4 font-semibold">Tanggal</th>
-                                    <th class="py-3 px-4 font-semibold">Kategori &amp; Keterangan</th>
-                                    <th class="py-3 px-4 font-semibold text-right">Nominal</th>
-                                    <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+                                    <th class="py-2 px-2.5 font-semibold">Tanggal</th>
+                                    <th class="py-2 px-2.5 font-semibold">Kategori &amp; Keterangan</th>
+                                    <th class="py-2 px-2.5 font-semibold text-right">Nominal</th>
+                                    <th class="py-2 px-2.5 font-semibold text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="expense-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
                         </table>
                     </div>
-                    <div id="expense-empty-state" class="hidden text-center py-10 text-slate-400">
-                        <i class="fa-solid fa-wallet text-4xl mb-2"></i>
+                    <div id="expense-empty-state" class="hidden text-center py-8 text-slate-400">
+                        <i class="fa-solid fa-wallet text-3xl mb-1.5"></i>
                         <p class="text-sm font-medium">Belum ada catatan pengeluaran bulan ini.</p>
                     </div>
                 </section>
@@ -650,55 +650,55 @@
         </div>
 
         <!-- 12. LABA BULANAN (ADMIN) (#tab-content-monthly) -->
-        <section id="tab-content-monthly" class="hidden space-y-5 admin-only">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <section id="tab-content-monthly" class="hidden space-y-2.5 admin-only">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                         <i class="fa-solid fa-chart-pie text-emerald-600"></i> Laba Bulanan (Admin)
                     </h3>
-                    <p class="text-xs text-slate-500">Ringkasan laba kotor, pengeluaran toko, dan laba bersih akhir per bulan.</p>
+                    <p class="text-[11px] text-slate-500">Ringkasan laba kotor, pengeluaran toko, dan laba bersih akhir per bulan.</p>
                 </div>
-                <input type="month" id="monthly-filter" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-medium outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                <input type="month" id="monthly-filter" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium outline-none focus:ring-2 focus:ring-blue-500 bg-white">
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                    <p class="text-xs font-medium text-slate-500">Laba Kotor (Lunas)</p>
-                    <h4 id="monthly-gross-profit" class="text-xl font-extrabold text-blue-600 mt-1">Rp 0</h4>
-                    <p class="text-[11px] text-slate-400 mt-1"><span id="monthly-tx-count">0</span> transaksi bulan ini</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100">
+                    <p class="text-[11px] font-medium text-slate-500">Laba Kotor (Lunas)</p>
+                    <h4 id="monthly-gross-profit" class="text-lg font-extrabold text-blue-600 mt-0.5">Rp 0</h4>
+                    <p class="text-[10px] text-slate-400 mt-0.5"><span id="monthly-tx-count">0</span> transaksi bulan ini</p>
                 </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-                    <p class="text-xs font-medium text-slate-500">Total Pengeluaran Toko</p>
-                    <h4 id="monthly-total-expense" class="text-xl font-extrabold text-red-600 mt-1">Rp 0</h4>
+                <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100">
+                    <p class="text-[11px] font-medium text-slate-500">Total Pengeluaran Toko</p>
+                    <h4 id="monthly-total-expense" class="text-lg font-extrabold text-red-600 mt-0.5">Rp 0</h4>
                 </div>
-                <div class="bg-emerald-600 text-white rounded-2xl p-5 shadow-md">
-                    <p class="text-xs font-medium text-emerald-100">Laba Bersih Akhir</p>
-                    <h4 id="monthly-net-profit" class="text-2xl font-extrabold mt-1">Rp 0</h4>
+                <div class="bg-emerald-600 text-white rounded-2xl p-3 shadow-md">
+                    <p class="text-[11px] font-medium text-emerald-100">Laba Bersih Akhir</p>
+                    <h4 id="monthly-net-profit" class="text-xl font-extrabold mt-0.5">Rp 0</h4>
                 </div>
             </div>
 
             <!-- Layanan Terlaris Bulan Ini -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
-                <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-100 space-y-2">
+                <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                     <i class="fa-solid fa-fire text-amber-500"></i> Layanan Terlaris Bulan Ini
                 </h4>
-                <div id="monthly-top-services" class="space-y-2.5 text-xs text-slate-500">
+                <div id="monthly-top-services" class="space-y-1.5 text-xs text-slate-500">
                     <p>Belum ada data transaksi bulan ini.</p>
                 </div>
             </div>
 
             <!-- Rincian Harian -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
-                <h4 class="text-sm font-bold text-slate-800">Rincian Harian</h4>
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-100 space-y-2">
+                <h4 class="text-xs font-bold text-slate-800">Rincian Harian</h4>
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider">
-                                <th class="py-3 px-4 font-semibold">Tanggal</th>
-                                <th class="py-3 px-4 font-semibold text-center">Tx</th>
-                                <th class="py-3 px-4 font-semibold text-right">Laba Kotor</th>
-                                <th class="py-3 px-4 font-semibold text-right">Pengeluaran</th>
-                                <th class="py-3 px-4 font-semibold text-right">Laba Bersih</th>
+                                <th class="py-2 px-2.5 font-semibold">Tanggal</th>
+                                <th class="py-2 px-2.5 font-semibold text-center">Tx</th>
+                                <th class="py-2 px-2.5 font-semibold text-right">Laba Kotor</th>
+                                <th class="py-2 px-2.5 font-semibold text-right">Pengeluaran</th>
+                                <th class="py-2 px-2.5 font-semibold text-right">Laba Bersih</th>
                             </tr>
                         </thead>
                         <tbody id="monthly-daily-body" class="divide-y divide-slate-200 text-sm"></tbody>
@@ -709,36 +709,36 @@
     </main>
 
     <!-- 4. Bottom Navigation Bar (5 Kolom Floating Pill Menu: Beranda | Stok | Catat | Tutup Buku | Aktifitas) -->
-    <nav class="fixed bottom-3 inset-x-3 max-w-md mx-auto bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-2xl shadow-slate-900/15 z-40 sm:hidden">
-        <div class="grid grid-cols-5 items-center h-16 px-1.5">
-            <button id="bnav-btn-home" type="button" onclick="switchTab('home')" class="nav-press flex flex-col items-center justify-center gap-1 py-1.5 text-blue-600 font-semibold transition">
-                <i class="fa-solid fa-house text-lg"></i>
-                <span class="text-[10px]">Beranda</span>
+    <nav class="fixed bottom-2.5 inset-x-2.5 max-w-md mx-auto bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-2xl shadow-slate-900/15 z-40 sm:hidden">
+        <div class="grid grid-cols-5 items-center h-14 px-1">
+            <button id="bnav-btn-home" type="button" onclick="switchTab('home')" class="nav-press flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 font-semibold transition">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px] leading-tight">Beranda</span>
             </button>
-            <button id="bnav-btn-stock" type="button" onclick="switchTab('stock')" class="nav-press flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
-                <i class="fa-solid fa-boxes-stacked text-lg"></i>
-                <span class="text-[10px]">Stok</span>
+            <button id="bnav-btn-stock" type="button" onclick="switchTab('stock')" class="nav-press flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 hover:text-blue-600 transition">
+                <i class="fa-solid fa-boxes-stacked text-base"></i>
+                <span class="text-[10px] leading-tight">Stok</span>
             </button>
             <button id="bnav-btn-add" type="button" onclick="goToRecordTransaction()" class="nav-press flex flex-col items-center justify-center gap-0.5 py-1 text-blue-600 transition">
-                <div class="bg-blue-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-blue-600/30 -mt-7 border-4 border-white">
-                    <i class="fa-solid fa-plus text-xl"></i>
+                <div class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-blue-600/30 -mt-5 border-[3px] border-white">
+                    <i class="fa-solid fa-pen-to-square text-lg"></i>
                 </div>
-                <span class="text-[10px] font-bold">Catat</span>
+                <span class="text-[10px] font-bold leading-tight">Catat</span>
             </button>
-            <button id="bnav-btn-closing" type="button" onclick="switchTab('closing')" class="nav-press flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
-                <i class="fa-solid fa-scale-balanced text-lg"></i>
-                <span class="text-[10px]">Tutup Buku</span>
+            <button id="bnav-btn-closing" type="button" onclick="switchTab('closing')" class="nav-press flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 hover:text-blue-600 transition">
+                <i class="fa-solid fa-scale-balanced text-base"></i>
+                <span class="text-[10px] leading-tight">Tutup Buku</span>
             </button>
-            <button id="bnav-btn-history" type="button" onclick="switchTab('history')" class="nav-press flex flex-col items-center justify-center gap-1 py-1.5 text-slate-500 hover:text-blue-600 transition">
-                <i class="fa-solid fa-clock-rotate-left text-lg"></i>
-                <span class="text-[10px]">Aktifitas</span>
+            <button id="bnav-btn-history" type="button" onclick="switchTab('history')" class="nav-press flex flex-col items-center justify-center gap-0.5 py-1 text-slate-500 hover:text-blue-600 transition">
+                <i class="fa-solid fa-clock-rotate-left text-base"></i>
+                <span class="text-[10px] leading-tight">Aktifitas</span>
             </button>
         </div>
     </nav>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+    <footer class="bg-white border-t border-slate-200 mt-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row justify-between items-center gap-1.5 text-xs text-slate-500">
             <p>&copy; 2026 Rekap Transaksi — Kios Wanted.</p>
             <p class="flex items-center gap-1.5">
                 <i class="fa-solid fa-shield-halved text-emerald-500"></i>
@@ -1711,50 +1711,50 @@
             }
             const isAdmin = currentRole === 'admin';
             listEl.innerHTML = closings.map(c => `
-                <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2.5">
+                <div class="p-2.5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-1.5">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="font-bold text-slate-900 text-sm">${escapeHtml(c.date)}</p>
-                            <p class="text-[11px] text-slate-500">
+                            <p class="font-bold text-slate-900 text-xs">${escapeHtml(c.date)}</p>
+                            <p class="text-[10px] text-slate-500">
                                 ${c.savedAt ? `Disimpan ${escapeHtml(c.savedAt)}` : 'Tutup Buku Harian'}
                             </p>
                         </div>
                         <div class="text-right shrink-0">
-                            <p class="text-[10px] font-semibold text-indigo-600 uppercase tracking-wide">Total Akhir</p>
-                            <p class="font-extrabold text-indigo-900 text-sm whitespace-nowrap">${formatRupiah(c.totalEnd)}</p>
+                            <p class="text-[9px] font-semibold text-indigo-600 uppercase tracking-wide">Total Akhir</p>
+                            <p class="font-extrabold text-indigo-900 text-xs whitespace-nowrap">${formatRupiah(c.totalEnd)}</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                        <div class="bg-white rounded-xl border border-slate-100 px-3 py-2 flex sm:block justify-between items-center">
-                            <span class="text-slate-500 text-[11px]">Saldo Akhir</span>
-                            <span class="font-bold text-slate-800 sm:block sm:mt-0.5 whitespace-nowrap">${formatRupiah(c.saldoEnd)}</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs">
+                        <div class="bg-white rounded-xl border border-slate-100 px-2.5 py-1.5 flex sm:block justify-between items-center">
+                            <span class="text-slate-500 text-[10px]">Saldo Akhir</span>
+                            <span class="font-bold text-slate-800 sm:block whitespace-nowrap">${formatRupiah(c.saldoEnd)}</span>
                         </div>
-                        <div class="bg-white rounded-xl border border-slate-100 px-3 py-2 flex sm:block justify-between items-center">
-                            <span class="text-slate-500 text-[11px]">Uang Laci</span>
-                            <span class="font-bold text-slate-800 sm:block sm:mt-0.5 whitespace-nowrap">${formatRupiah(c.laciEnd)}</span>
+                        <div class="bg-white rounded-xl border border-slate-100 px-2.5 py-1.5 flex sm:block justify-between items-center">
+                            <span class="text-slate-500 text-[10px]">Uang Laci</span>
+                            <span class="font-bold text-slate-800 sm:block whitespace-nowrap">${formatRupiah(c.laciEnd)}</span>
                         </div>
-                        <div class="bg-emerald-50/80 rounded-xl border border-emerald-100 px-3 py-2 flex sm:block justify-between items-center">
-                            <span class="text-emerald-700 text-[11px]">Laba Lunas</span>
-                            <span class="font-bold text-emerald-800 sm:block sm:mt-0.5 whitespace-nowrap">${formatRupiah(c.profit)}</span>
+                        <div class="bg-emerald-50/80 rounded-xl border border-emerald-100 px-2.5 py-1.5 flex sm:block justify-between items-center">
+                            <span class="text-emerald-700 text-[10px]">Laba Lunas</span>
+                            <span class="font-bold text-emerald-800 sm:block whitespace-nowrap">${formatRupiah(c.profit)}</span>
                         </div>
                     </div>
 
                     ${c.note ? `
-                        <div class="text-xs text-slate-600 bg-white rounded-xl border border-slate-100 px-3 py-2">
+                        <div class="text-[11px] text-slate-600 bg-white rounded-xl border border-slate-100 px-2.5 py-1.5">
                             <span class="font-semibold text-slate-500">Catatan:</span> ${escapeHtml(c.note)}
                         </div>
                     ` : ''}
 
-                    <div class="flex items-center gap-2 pt-0.5">
-                        <button type="button" onclick="sendClosingWAById('${c.id}')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                    <div class="flex items-center gap-1.5 pt-0.5">
+                        <button type="button" onclick="sendClosingWAById('${c.id}')" class="flex-1 py-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition">
                             <i class="fa-brands fa-whatsapp"></i> Kirim WA
                         </button>
-                        <button type="button" onclick="copyClosingById('${c.id}')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+                        <button type="button" onclick="copyClosingById('${c.id}')" class="py-1.5 px-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition">
                             <i class="fa-regular fa-copy"></i> Salin
                         </button>
                         ${isAdmin ? `
-                            <button type="button" onclick="deleteClosingById('${c.id}')" title="Hapus Riwayat" class="w-9 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs inline-flex items-center justify-center shrink-0 transition">
+                            <button type="button" onclick="deleteClosingById('${c.id}')" title="Hapus Riwayat" class="w-8 h-7 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs inline-flex items-center justify-center shrink-0 transition">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         ` : ''}
@@ -1987,26 +1987,26 @@
                             const isPaid = tx.payment !== 'Belum Lunas';
 
                             const card = document.createElement('div');
-                            card.className = 'bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-3 cursor-pointer hover:border-blue-200 hover:bg-blue-50/30 active:scale-[0.99] transition';
+                            card.className = 'bg-white rounded-2xl p-2.5 shadow-sm border border-slate-100 flex items-center justify-between gap-2.5 cursor-pointer hover:border-blue-200 hover:bg-blue-50/30 active:scale-[0.99] transition';
                             card.addEventListener('click', () => openTxDetailModal(tx.id));
                             card.innerHTML = `
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-10 h-10 rounded-xl ${isPaid ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'} flex items-center justify-center shrink-0 font-extrabold text-xs">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <div class="w-9 h-9 rounded-xl ${isPaid ? 'bg-blue-50 text-blue-600' : 'bg-amber-50 text-amber-600'} flex items-center justify-center shrink-0 font-extrabold text-[11px]">
                                         #${orderNo}
                                     </div>
                                     <div class="min-w-0">
-                                        <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(tx.category)}</p>
-                                        <p class="text-[11px] text-slate-400 truncate">
+                                        <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(tx.category)}</p>
+                                        <p class="text-[10px] text-slate-400 truncate">
                                             ${tx.bank ? `${escapeHtml(tx.bank)} • ` : ''}${tx.time ? tx.time.slice(0, 5) : '-'} • Laba ${formatRupiah(profit)}
                                         </p>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2 shrink-0">
+                                <div class="flex items-center gap-1.5 shrink-0">
                                     <div class="text-right">
-                                        <p class="text-sm font-extrabold text-slate-800 whitespace-nowrap">${formatRupiah(tx.sell)}</p>
-                                        <p class="text-[11px] font-semibold ${isPaid ? 'text-emerald-600' : 'text-amber-600'}">${isPaid ? 'Lunas' : 'Kasbon'}</p>
+                                        <p class="text-xs font-extrabold text-slate-800 whitespace-nowrap">${formatRupiah(tx.sell)}</p>
+                                        <p class="text-[10px] font-semibold ${isPaid ? 'text-emerald-600' : 'text-amber-600'}">${isPaid ? 'Lunas' : 'Kasbon'}</p>
                                     </div>
-                                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
                                 </div>
                             `;
                             section.appendChild(card);
@@ -2040,10 +2040,10 @@
                     const isLow = item.qty <= 3;
 
                     tr.innerHTML = `
-                        <td class="py-3 px-4 text-xs font-semibold text-slate-800">${escapeHtml(item.name)}</td>
-                        <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(item.category)}</td>
-                        <td class="py-3 px-4 text-right text-xs font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(item.price)}</td>
-                        <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <td class="py-2 px-2.5 text-xs font-semibold text-slate-800">${escapeHtml(item.name)}</td>
+                        <td class="py-2 px-2.5 text-xs text-slate-600">${escapeHtml(item.category)}</td>
+                        <td class="py-2 px-2.5 text-right text-xs font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(item.price)}</td>
+                        <td class="py-2 px-2.5 text-center whitespace-nowrap">
                             ${currentRole === 'admin' ? `
                             <div class="inline-flex items-center gap-2">
                                 <button type="button" onclick="updateStockQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">-</button>
@@ -2052,12 +2052,12 @@
                             </div>` : `
                             <span class="text-xs font-bold ${isLow ? 'text-red-600' : 'text-slate-800'}">${item.qty}</span>`}
                         </td>
-                        <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <td class="py-2 px-2.5 text-center whitespace-nowrap">
                             ${currentRole === 'admin' ? `
-                            <button type="button" onclick="editStockItem('${item.id}')" title="Edit" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition">
+                            <button type="button" onclick="editStockItem('${item.id}')" title="Edit" class="p-1 text-blue-600 hover:bg-blue-50 rounded-lg transition">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
-                            <button type="button" onclick="deleteStockItem('${item.id}')" title="Hapus" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition">
+                            <button type="button" onclick="deleteStockItem('${item.id}')" title="Hapus" class="p-1 text-red-600 hover:bg-red-50 rounded-lg transition">
                                 <i class="fa-solid fa-trash"></i>
                             </button>` : '<span class="text-[11px] text-slate-400">-</span>'}
                         </td>
@@ -2136,21 +2136,21 @@
                     const isPaid = d.status === 'Lunas';
 
                     tr.innerHTML = `
-                        <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${d.date}</td>
-                        <td class="py-3 px-4">
+                        <td class="py-2 px-2.5 text-xs text-slate-600 whitespace-nowrap">${d.date}</td>
+                        <td class="py-2 px-2.5">
                             <div class="text-xs font-semibold text-slate-800">${escapeHtml(d.name)}</div>
-                            ${d.note ? `<div class="text-[11px] text-slate-500">${escapeHtml(d.note)}</div>` : ''}
+                            ${d.note ? `<div class="text-[10px] text-slate-500">${escapeHtml(d.note)}</div>` : ''}
                         </td>
-                        <td class="py-3 px-4 text-right text-xs font-bold ${isPaid ? 'text-slate-500 line-through' : 'text-red-600'} whitespace-nowrap">${formatRupiah(d.amount)}</td>
-                        <td class="py-3 px-4 text-center whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${d.status}</span>
+                        <td class="py-2 px-2.5 text-right text-xs font-bold ${isPaid ? 'text-slate-500 line-through' : 'text-red-600'} whitespace-nowrap">${formatRupiah(d.amount)}</td>
+                        <td class="py-2 px-2.5 text-center whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${d.status}</span>
                         </td>
-                        <td class="py-3 px-4 text-center whitespace-nowrap">
-                            <button type="button" onclick="toggleDebtStatus('${d.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isPaid ? 'bg-slate-100 hover:bg-slate-200 text-slate-600' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">
+                        <td class="py-2 px-2.5 text-center whitespace-nowrap">
+                            <button type="button" onclick="toggleDebtStatus('${d.id}')" class="px-2 py-1 rounded-lg text-[10px] font-semibold transition ${isPaid ? 'bg-slate-100 hover:bg-slate-200 text-slate-600' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">
                                 ${isPaid ? 'Batal' : 'Lunasi'}
                             </button>
                             ${currentRole === 'admin' ? `
-                            <button type="button" onclick="deleteDebtItem('${d.id}')" title="Hapus" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition ml-1">
+                            <button type="button" onclick="deleteDebtItem('${d.id}')" title="Hapus" class="p-1 text-red-600 hover:bg-red-50 rounded-lg transition ml-0.5">
                                 <i class="fa-solid fa-trash"></i>
                             </button>` : ''}
                         </td>
@@ -2198,15 +2198,15 @@
                     const tr = document.createElement('tr');
                     tr.className = 'hover:bg-slate-50 transition';
                     tr.innerHTML = `
-                        <td class="py-3 px-4 text-xs text-slate-600 whitespace-nowrap">${ex.date}</td>
-                        <td class="py-3 px-4">
+                        <td class="py-2 px-2.5 text-xs text-slate-600 whitespace-nowrap">${ex.date}</td>
+                        <td class="py-2 px-2.5">
                             <div class="text-xs font-semibold text-slate-800">${escapeHtml(ex.category)}</div>
-                            <div class="text-[11px] text-slate-500">${escapeHtml(ex.note)}</div>
+                            <div class="text-[10px] text-slate-500">${escapeHtml(ex.note)}</div>
                         </td>
-                        <td class="py-3 px-4 text-right text-xs font-bold text-red-600 whitespace-nowrap">${formatRupiah(ex.amount)}</td>
-                        <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <td class="py-2 px-2.5 text-right text-xs font-bold text-red-600 whitespace-nowrap">${formatRupiah(ex.amount)}</td>
+                        <td class="py-2 px-2.5 text-center whitespace-nowrap">
                             ${currentRole === 'admin' ? `
-                            <button type="button" onclick="deleteExpenseItem('${ex.id}')" title="Hapus" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition">
+                            <button type="button" onclick="deleteExpenseItem('${ex.id}')" title="Hapus" class="p-1 text-red-600 hover:bg-red-50 rounded-lg transition">
                                 <i class="fa-solid fa-trash"></i>
                             </button>` : '<span class="text-[11px] text-slate-400">-</span>'}
                         </td>
@@ -2277,11 +2277,11 @@
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50 transition';
                 tr.innerHTML = `
-                    <td class="py-2.5 px-4 text-xs text-slate-700 whitespace-nowrap">${d}</td>
-                    <td class="py-2.5 px-4 text-xs text-center text-slate-600">${row.count}</td>
-                    <td class="py-2.5 px-4 text-xs text-right font-semibold text-blue-600 whitespace-nowrap">${formatRupiah(row.profit)}</td>
-                    <td class="py-2.5 px-4 text-xs text-right font-semibold text-red-600 whitespace-nowrap">${formatRupiah(row.expense)}</td>
-                    <td class="py-2.5 px-4 text-xs text-right font-bold ${dayNet >= 0 ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">${formatRupiah(dayNet)}</td>
+                    <td class="py-2 px-2.5 text-xs text-slate-700 whitespace-nowrap">${d}</td>
+                    <td class="py-2 px-2.5 text-xs text-center text-slate-600">${row.count}</td>
+                    <td class="py-2 px-2.5 text-xs text-right font-semibold text-blue-600 whitespace-nowrap">${formatRupiah(row.profit)}</td>
+                    <td class="py-2 px-2.5 text-xs text-right font-semibold text-red-600 whitespace-nowrap">${formatRupiah(row.expense)}</td>
+                    <td class="py-2 px-2.5 text-xs text-right font-bold ${dayNet >= 0 ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">${formatRupiah(dayNet)}</td>
                 `;
                 tbody.appendChild(tr);
             });
