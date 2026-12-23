@@ -224,7 +224,8 @@
                             <option value="Pulsa" class="font-bold">5. Pulsa Reguler</option>
                             <option value="Token Listrik & PPOB" class="font-bold">6. Token Listrik / PPOB</option>
                             <option value="Penjualan Aksesoris" class="font-bold">7. Penjualan Aksesoris</option>
-                            <option value="Lainnya" class="font-bold">8. Lainnya</option>
+                            <option value="Parfume" class="font-bold">8. Parfume</option>
+                            <option value="Lainnya" class="font-bold">9. Lainnya</option>
                         </select>
                     </div>
 
@@ -388,6 +389,7 @@
                                 <option value="Voucher Data">Voucher Data</option>
                                 <option value="Kartu Perdana">Kartu Perdana</option>
                                 <option value="Aksesoris HP">Aksesoris HP</option>
+                                <option value="Parfume">Parfume</option>
                                 <option value="Lainnya">Lainnya</option>
                             </select>
                         </div>
@@ -1419,7 +1421,7 @@
                 ewTypeBox.classList.toggle('hidden', cat !== 'Top Up E-Wallet');
             }
 
-            if (cat === 'Penjualan Aksesoris') {
+            if (cat === 'Penjualan Aksesoris' || cat === 'Parfume') {
                 accBox.classList.remove('hidden');
                 populateStockDropdown();
             } else {
@@ -1473,7 +1475,7 @@
             let stockId = null;
             let qty = 0;
 
-            if (category === 'Penjualan Aksesoris') {
+            if (category === 'Penjualan Aksesoris' || category === 'Parfume') {
                 stockId = document.getElementById('tx-stock-item').value || null;
                 qty = parseInt(document.getElementById('tx-qty').value) || 1;
             }
