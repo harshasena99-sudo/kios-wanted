@@ -367,7 +367,7 @@
 
         <!-- 9. STOK BARANG (#tab-content-stock) -->
         <div id="tab-content-stock" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-            <section class="admin-only lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
+            <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
                 <div class="flex items-center justify-between mb-2.5">
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                         <i class="fa-solid fa-box-open text-blue-600"></i>
@@ -1213,13 +1213,8 @@
 
             const stockTableSection = document.getElementById('stock-table-section');
             if (stockTableSection) {
-                if (role === 'admin') {
-                    stockTableSection.classList.remove('lg:col-span-12');
-                    stockTableSection.classList.add('lg:col-span-8');
-                } else {
-                    stockTableSection.classList.remove('lg:col-span-8');
-                    stockTableSection.classList.add('lg:col-span-12');
-                }
+                stockTableSection.classList.remove('lg:col-span-12');
+                stockTableSection.classList.add('lg:col-span-8');
             }
 
             renderApp();
@@ -2045,13 +2040,11 @@
                         <td class="py-2 px-2.5 text-xs text-slate-600">${escapeHtml(item.category)}</td>
                         <td class="py-2 px-2.5 text-right text-xs font-semibold text-slate-800 whitespace-nowrap">${formatRupiah(item.price)}</td>
                         <td class="py-2 px-2.5 text-center whitespace-nowrap">
-                            ${currentRole === 'admin' ? `
                             <div class="inline-flex items-center gap-2">
-                                <button type="button" onclick="updateStockQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">-</button>
+                                ${currentRole === 'admin' ? `<button type="button" onclick="updateStockQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">-</button>` : ''}
                                 <span class="text-xs font-bold ${isLow ? 'text-red-600' : 'text-slate-800'} min-w-[20px] text-center">${item.qty}</span>
                                 <button type="button" onclick="updateStockQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">+</button>
-                            </div>` : `
-                            <span class="text-xs font-bold ${isLow ? 'text-red-600' : 'text-slate-800'}">${item.qty}</span>`}
+                            </div>
                         </td>
                         <td class="py-2 px-2.5 text-center whitespace-nowrap">
                             ${currentRole === 'admin' ? `
@@ -2096,7 +2089,10 @@
         };
 
         window.updateStockQty = function(id, delta) {
-            if (currentRole !== 'admin') { showToast('Hanya Admin yang dapat mengubah stok barang!', true); return; }
+            if (delta < 0 && currentRole !== 'admin') {
+                showToast('Hanya Admin yang dapat mengurangi stok barang!', true);
+                return;
+            }
             const item = stocks.find(s => s.id === id);
             if (!item) return;
             item.qty = Math.max(0, item.qty + delta);
@@ -2351,8 +2347,11 @@
 
             document.getElementById('stock-form').addEventListener('submit', e => {
                 e.preventDefault();
-                if (currentRole !== 'admin') { showToast('Hanya Admin yang dapat mengubah stok barang!', true); return; }
                 const editId = document.getElementById('stock-edit-id').value;
+                if (editId && currentRole !== 'admin') {
+                    showToast('Hanya Admin yang dapat mengedit barang stok!', true);
+                    return;
+                }
                 const name = document.getElementById('stock-name').value.trim();
                 const category = document.getElementById('stock-category').value;
                 const qty = parseInt(document.getElementById('stock-qty').value) || 0;
