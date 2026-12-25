@@ -1033,6 +1033,17 @@
                         window.closings = data.closings;
                         if (typeof window.renderClosings === 'function') window.renderClosings();
                     }
+                    if (data.pins && typeof data.pins === 'object') {
+                        const validPins = {};
+                        if (typeof data.pins.admin === 'string' && data.pins.admin.length >= 4) validPins.admin = data.pins.admin;
+                        if (typeof data.pins.staff === 'string' && data.pins.staff.length >= 4) validPins.staff = data.pins.staff;
+                        if (Object.keys(validPins).length > 0) {
+                            appPins = { ...appPins, ...validPins };
+                            try {
+                                localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(appPins));
+                            } catch (err) {}
+                        }
+                    }
                 }, (error) => {
                     console.warn('Listener cloud nonaktif, pakai localStorage:', error);
                     setSyncDot('bg-amber-300');
@@ -2415,6 +2426,9 @@
                 if (newAdmin && newAdmin.length >= 4) appPins.admin = newAdmin;
                 if (newStaff && newStaff.length >= 4) appPins.staff = newStaff;
                 localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(appPins));
+                if (typeof window.pushCloudSync === 'function') {
+                    window.pushCloudSync('pins', appPins);
+                }
 
                 document.getElementById('new-admin-pin').value = '';
                 document.getElementById('new-staff-pin').value = '';
