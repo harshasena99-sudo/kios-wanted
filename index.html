@@ -336,10 +336,10 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                    <button type="button" data-range="today" onclick="setHistoryRange('today')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
+                    <button type="button" data-range="today" onclick="setHistoryRange('today')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white text-blue-700 shadow-sm">
                         Hari Ini
                     </button>
-                    <button type="button" data-range="7days" onclick="setHistoryRange('7days')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white text-blue-700 shadow-sm">
+                    <button type="button" data-range="7days" onclick="setHistoryRange('7days')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
                         7 Hari
                     </button>
                     <button type="button" data-range="30days" onclick="setHistoryRange('30days')" class="history-range-btn px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap bg-white/20 text-white hover:bg-white/30">
@@ -996,6 +996,7 @@
                 const db = getFirestore(app);
                 const syncRef = doc(db, 'kios_kasir', 'main');
 
+                // Mengirim pembaruan bagian data tertentu (termasuk pins) ke Firestore
                 window.pushCloudSync = async function(section, data) {
                     try {
                         await setDoc(syncRef, {
@@ -1008,6 +1009,7 @@
                     }
                 };
 
+                // Mendengarkan perubahan real-time dari Firestore
                 onSnapshot(syncRef, (snap) => {
                     setSyncDot('bg-emerald-400');
                     if (!snap.exists()) return;
@@ -1038,9 +1040,9 @@
                         if (typeof data.pins.admin === 'string' && data.pins.admin.length >= 4) validPins.admin = data.pins.admin;
                         if (typeof data.pins.staff === 'string' && data.pins.staff.length >= 4) validPins.staff = data.pins.staff;
                         if (Object.keys(validPins).length > 0) {
-                            appPins = { ...appPins, ...validPins };
+                            window.appPins = { ...(window.appPins || {}), ...validPins };
                             try {
-                                localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(appPins));
+                                localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(window.appPins));
                             } catch (err) {}
                         }
                     }
@@ -1107,11 +1109,11 @@
             }
         };
 
-        let appPins = { admin: '1234', staff: '0000' };
+        window.appPins = { admin: '1234', staff: '0000' };
         let storeProfile = { storeName: 'Rekap Transaksi', ownerWa: '' };
         try {
             const savedPins = localStorage.getItem(PINS_STORAGE_KEY);
-            if (savedPins) appPins = { ...appPins, ...JSON.parse(savedPins) };
+            if (savedPins) window.appPins = { ...window.appPins, ...JSON.parse(savedPins) };
             const savedProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
             if (savedProfile) storeProfile = { ...storeProfile, ...JSON.parse(savedProfile) };
         } catch (e) {}
@@ -1122,7 +1124,7 @@
         window.expenses = [];
         window.closings = [];
         let currentRole = null;
-        let currentHistoryRange = '7days';
+        let currentHistoryRange = 'today';
 
         function getIndonesiaDate() {
             return new Intl.DateTimeFormat('en-CA', {
@@ -1185,7 +1187,7 @@
             loadClosings();
             setupEventListeners();
             checkAuthSession();
-            renderApp();
+            setHistoryRange('today');
             renderStocks();
             renderDebts();
             renderExpenses();
@@ -2301,8 +2303,9 @@
                 e.preventDefault();
                 const pin = document.getElementById('login-pin').value.trim();
                 const err = document.getElementById('login-error');
-                if (pin === appPins.admin) { err.classList.add('hidden'); setRole('admin'); }
-                else if (pin === appPins.staff) { err.classList.add('hidden'); setRole('staff'); }
+                const pins = window.appPins || { admin: '1234', staff: '0000' };
+                if (pin === pins.admin) { err.classList.add('hidden'); setRole('admin'); }
+                else if (pin === pins.staff) { err.classList.add('hidden'); setRole('staff'); }
                 else { err.classList.remove('hidden'); }
             });
 
@@ -2423,11 +2426,11 @@
                 localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(storeProfile));
                 syncProfileUI();
 
-                if (newAdmin && newAdmin.length >= 4) appPins.admin = newAdmin;
-                if (newStaff && newStaff.length >= 4) appPins.staff = newStaff;
-                localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(appPins));
+                if (newAdmin && newAdmin.length >= 4) window.appPins.admin = newAdmin;
+                if (newStaff && newStaff.length >= 4) window.appPins.staff = newStaff;
+                localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(window.appPins));
                 if (typeof window.pushCloudSync === 'function') {
-                    window.pushCloudSync('pins', appPins);
+                    window.pushCloudSync('pins', window.appPins);
                 }
 
                 document.getElementById('new-admin-pin').value = '';
