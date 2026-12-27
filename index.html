@@ -1031,8 +1031,11 @@
                         window.expenses = data.expenses;
                         if (typeof window.renderExpenses === 'function') window.renderExpenses();
                     }
-                    if (Array.isArray(data.closings) && data.closings.length > 0) {
+                    if (Array.isArray(data.closings)) {
                         window.closings = data.closings;
+                        try {
+                            localStorage.setItem('kios_kasir_closings_v1', JSON.stringify(window.closings));
+                        } catch (err) {}
                         if (typeof window.renderClosings === 'function') window.renderClosings();
                     }
                     if (data.pins && typeof data.pins === 'object') {
