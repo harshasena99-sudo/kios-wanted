@@ -362,7 +362,7 @@
 
         <!-- 4. STOK BARANG (#tab-content-stock) -->
         <div id="tab-content-stock" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-            <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
+            <section class="admin-only lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4">
                 <div class="flex items-center justify-between mb-2.5">
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
                         <i class="fa-solid fa-box-open text-blue-600"></i>
@@ -652,7 +652,7 @@
             </div>
         </div>
 
-        <!-- 8. LABA BULANAN (#tab-content-monthly) — Tanpa class 'admin-only' agar tidak numpuk saat reload -->
+        <!-- 8. LABA BULANAN (#tab-content-monthly) -->
         <section id="tab-content-monthly" class="hidden space-y-2.5">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
@@ -996,7 +996,6 @@
                 const db = getFirestore(app);
                 const syncRef = doc(db, 'kios_kasir', 'main');
 
-                // Mengirim pembaruan bagian data tertentu (termasuk pins) ke Firestore
                 window.pushCloudSync = async function(section, data) {
                     try {
                         await setDoc(syncRef, {
@@ -1009,33 +1008,35 @@
                     }
                 };
 
-                // Mendengarkan perubahan real-time dari Firestore
                 onSnapshot(syncRef, (snap) => {
                     setSyncDot('bg-emerald-400');
                     if (!snap.exists()) return;
                     const data = snap.data();
 
-                    if (Array.isArray(data.transactions) && data.transactions.length > 0) {
+                    if (Array.isArray(data.transactions)) {
                         window.transactions = data.transactions;
+                        try { localStorage.setItem('kios_kasir_transactions_v1', JSON.stringify(window.transactions)); } catch (err) {}
                         if (typeof window.renderApp === 'function') window.renderApp();
+                        if (typeof window.updateClosingPreview === 'function') window.updateClosingPreview();
                     }
-                    if (Array.isArray(data.stocks) && data.stocks.length > 0) {
+                    if (Array.isArray(data.stocks)) {
                         window.stocks = data.stocks;
+                        try { localStorage.setItem('kios_kasir_stocks_v1', JSON.stringify(window.stocks)); } catch (err) {}
                         if (typeof window.renderStocks === 'function') window.renderStocks();
                     }
-                    if (Array.isArray(data.debts) && data.debts.length > 0) {
+                    if (Array.isArray(data.debts)) {
                         window.debts = data.debts;
+                        try { localStorage.setItem('kios_kasir_debts_v1', JSON.stringify(window.debts)); } catch (err) {}
                         if (typeof window.renderDebts === 'function') window.renderDebts();
                     }
-                    if (Array.isArray(data.expenses) && data.expenses.length > 0) {
+                    if (Array.isArray(data.expenses)) {
                         window.expenses = data.expenses;
+                        try { localStorage.setItem('kios_kasir_expenses_v1', JSON.stringify(window.expenses)); } catch (err) {}
                         if (typeof window.renderExpenses === 'function') window.renderExpenses();
                     }
                     if (Array.isArray(data.closings)) {
                         window.closings = data.closings;
-                        try {
-                            localStorage.setItem('kios_kasir_closings_v1', JSON.stringify(window.closings));
-                        } catch (err) {}
+                        try { localStorage.setItem('kios_kasir_closings_v1', JSON.stringify(window.closings)); } catch (err) {}
                         if (typeof window.renderClosings === 'function') window.renderClosings();
                     }
                     if (data.pins && typeof data.pins === 'object') {
@@ -1044,9 +1045,7 @@
                         if (typeof data.pins.staff === 'string' && data.pins.staff.length >= 4) validPins.staff = data.pins.staff;
                         if (Object.keys(validPins).length > 0) {
                             window.appPins = { ...(window.appPins || {}), ...validPins };
-                            try {
-                                localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(window.appPins));
-                            } catch (err) {}
+                            try { localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(window.appPins)); } catch (err) {}
                         }
                     }
                 }, (error) => {
@@ -1230,6 +1229,17 @@
                 if (role === 'admin') el.classList.remove('hidden');
                 else el.classList.add('hidden');
             });
+
+            const stockTableSection = document.getElementById('stock-table-section');
+            if (stockTableSection) {
+                if (role === 'admin') {
+                    stockTableSection.classList.add('lg:col-span-8');
+                    stockTableSection.classList.remove('lg:col-span-12');
+                } else {
+                    stockTableSection.classList.remove('lg:col-span-8');
+                    stockTableSection.classList.add('lg:col-span-12');
+                }
+            }
 
             renderApp();
             renderStocks();
@@ -1624,13 +1634,13 @@
             return { date, profit, saldoEnd, laciEnd, totalEnd, note };
         }
 
-        function updateClosingPreview() {
+        window.updateClosingPreview = function() {
             const data = getClosingData();
             const profitEl = document.getElementById('closing-profit');
             const totalEl = document.getElementById('closing-total-end');
             if (profitEl) profitEl.textContent = formatRupiah(data.profit);
             if (totalEl) totalEl.textContent = formatRupiah(data.totalEnd);
-        }
+        };
 
         window.saveClosing = function() {
             const data = getClosingData();
@@ -2036,7 +2046,7 @@
                             <div class="inline-flex items-center gap-2">
                                 ${currentRole === 'admin' ? `<button type="button" onclick="updateStockQty('${escapeHtml(item.id)}', -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">-</button>` : ''}
                                 <span class="text-xs font-bold ${isLow ? 'text-red-600' : 'text-slate-800'} min-w-[20px] text-center">${item.qty}</span>
-                                <button type="button" onclick="updateStockQty('${escapeHtml(item.id)}', 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">+</button>
+                                ${currentRole === 'admin' ? `<button type="button" onclick="updateStockQty('${escapeHtml(item.id)}', 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">+</button>` : ''}
                             </div>
                         </td>
                         <td class="py-2 px-2.5 text-center whitespace-nowrap">
@@ -2088,7 +2098,7 @@
         };
 
         window.updateStockQty = function(id, delta) {
-            if (delta < 0 && currentRole !== 'admin') {
+            if (currentRole !== 'admin') {
                 showToast('Akses ditolak.', true);
                 return;
             }
@@ -2355,11 +2365,11 @@
 
             document.getElementById('stock-form').addEventListener('submit', e => {
                 e.preventDefault();
-                const editId = document.getElementById('stock-edit-id').value;
-                if (editId && currentRole !== 'admin') {
+                if (currentRole !== 'admin') {
                     showToast('Akses ditolak.', true);
                     return;
                 }
+                const editId = document.getElementById('stock-edit-id').value;
                 const name = document.getElementById('stock-name').value.trim();
                 const category = document.getElementById('stock-category').value;
                 const size = category === 'Parfume' ? document.getElementById('stock-size').value : '';
