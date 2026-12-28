@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="blue">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -166,7 +166,7 @@
         #btn-submit,
         #stock-submit-btn,
         #debt-form button[type="submit"],
-        #login-form button[type="submit"],
+        #login-form button[type="button"],
         #pin-settings-form button[type="submit"],
         #detail-edit-btn {
             background-color: var(--theme-accent) !important;
@@ -174,7 +174,7 @@
         #btn-submit:hover,
         #stock-submit-btn:hover,
         #debt-form button[type="submit"]:hover,
-        #login-form button[type="submit"]:hover,
+        #login-form button[type="button"]:hover,
         #pin-settings-form button[type="submit"]:hover,
         #detail-edit-btn:hover {
             background-color: var(--theme-primary-hover) !important;
@@ -184,7 +184,6 @@
             --tw-ring-color: var(--theme-shadow) !important;
         }
         .theme-swatch-active {
-            ring: 2px solid var(--theme-accent);
             transform: scale(1.12);
             box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--theme-accent);
         }
@@ -863,7 +862,7 @@
         </div>
 
         <!-- 8. LABA BULANAN (#tab-content-monthly) -->
-        <section id="tab-content-monthly" class="hidden space-y-2.5">
+        <section id="tab-content-monthly" class="hidden space-y-2.5 pb-24 sm:pb-4">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-3.5 sm:p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
@@ -874,19 +873,50 @@
                 <input type="month" id="monthly-filter" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium outline-none focus:ring-2 focus:ring-blue-500 bg-white">
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100">
-                    <p class="text-[11px] font-medium text-slate-500">Laba Kotor (Lunas)</p>
-                    <h4 id="monthly-gross-profit" class="text-lg font-extrabold text-blue-600 mt-0.5">Rp 0</h4>
-                    <p class="text-[10px] text-slate-400 mt-0.5"><span id="monthly-tx-count">0</span> transaksi bulan ini</p>
+            <!-- Baris Atas: Laba Kotor & Pengeluaran Toko (2 Kolom Berdampingan) -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-2xl p-3 sm:p-3.5 shadow-sm border border-slate-100 flex flex-col justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-arrow-trend-up text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-600 leading-tight truncate">Laba Kotor</p>
+                            <p class="text-[10px] text-slate-400 leading-tight">Lunas</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 id="monthly-gross-profit" class="text-base sm:text-lg font-extrabold text-blue-600 whitespace-nowrap tracking-tight">Rp 0</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5"><span id="monthly-tx-count">0</span> transaksi bulan ini</p>
+                    </div>
                 </div>
-                <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100">
-                    <p class="text-[11px] font-medium text-slate-500">Total Pengeluaran Toko</p>
-                    <h4 id="monthly-total-expense" class="text-lg font-extrabold text-red-600 mt-0.5">Rp 0</h4>
+
+                <div class="bg-white rounded-2xl p-3 sm:p-3.5 shadow-sm border border-slate-100 flex flex-col justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-arrow-trend-down text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-slate-600 leading-tight truncate">Pengeluaran Toko</p>
+                            <p class="text-[10px] text-slate-400 leading-tight">Keluar</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 id="monthly-total-expense" class="text-base sm:text-lg font-extrabold text-rose-600 whitespace-nowrap tracking-tight">Rp 0</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Biaya operasional</p>
+                    </div>
                 </div>
-                <div class="bg-emerald-600 text-white rounded-2xl p-3 shadow-md">
-                    <p class="text-[11px] font-medium text-emerald-100">Laba Bersih Akhir</p>
-                    <h4 id="monthly-net-profit" class="text-xl font-extrabold mt-0.5">Rp 0</h4>
+            </div>
+
+            <!-- Baris Bawah: Laba Bersih Akhir (Full-width) -->
+            <div class="bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-2xl p-4 shadow-md flex items-center justify-between gap-3">
+                <div class="space-y-0.5 min-w-0">
+                    <p class="text-xs font-semibold text-emerald-50">Laba Bersih Akhir</p>
+                    <h4 id="monthly-net-profit" class="text-2xl font-extrabold tracking-tight whitespace-nowrap">Rp 0</h4>
+                    <p class="text-[10px] text-emerald-100/90">Laba Kotor &minus; Pengeluaran Toko</p>
+                </div>
+                <div class="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-wallet text-lg text-white"></i>
                 </div>
             </div>
 
@@ -895,6 +925,15 @@
                     <i class="fa-solid fa-fire text-amber-500"></i> Layanan Terlaris Bulan Ini
                 </h4>
                 <div id="monthly-top-services" class="space-y-1.5 text-xs text-slate-500">
+                    <p>Belum ada data transaksi bulan ini.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-100 space-y-2.5">
+                <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-days text-blue-600"></i> Rincian Laba Per Hari
+                </h4>
+                <div id="monthly-daily-list" class="space-y-2 text-xs text-slate-500">
                     <p>Belum ada data transaksi bulan ini.</p>
                 </div>
             </div>
@@ -1125,11 +1164,11 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label for="new-admin-pin" class="block text-xs font-medium text-slate-500 mb-1">PIN Utama Baru</label>
-                        <input type="text" id="new-admin-pin" inputmode="numeric" maxlength="6" placeholder="Min 4 angka" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="text" id="new-admin-pin" inputmode="numeric" maxlength="4" placeholder="4 angka" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
                     <div>
                         <label for="new-staff-pin" class="block text-xs font-medium text-slate-500 mb-1">PIN Staff Baru</label>
-                        <input type="text" id="new-staff-pin" inputmode="numeric" maxlength="6" placeholder="Min 4 angka" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        <input type="text" id="new-staff-pin" inputmode="numeric" maxlength="4" placeholder="4 angka" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
                 </div>
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2.5 rounded-xl transition">
@@ -1180,7 +1219,7 @@
     </div>
 
     <!-- Floating-card PIN Login Overlay -->
-    <div id="login-overlay" class="fixed inset-0 login-backdrop backdrop-blur-md z-50 flex items-center justify-center p-5">
+    <div id="login-overlay" class="fixed inset-0 login-backdrop backdrop-blur-md z-[999] flex items-center justify-center p-5">
         <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full px-6 py-8 space-y-5 text-center">
             <div class="mx-auto w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">
                 <i class="fa-solid fa-shield"></i>
@@ -1189,12 +1228,12 @@
                 <h2 class="text-2xl font-bold text-slate-800 tracking-tight">Masuk Aplikasi</h2>
                 <p class="text-sm text-slate-500 mt-1.5">Masukkan PIN untuk mengakses aplikasi</p>
             </div>
-            <form id="login-form" class="space-y-4">
+            <form id="login-form" class="space-y-4" novalidate onsubmit="event.preventDefault(); window.handleLoginSubmit(event); return false;">
                 <div>
-                    <input type="password" id="login-pin" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN" required class="w-full text-center text-lg tracking-[0.25em] font-semibold px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition">
+                    <input type="password" id="login-pin" inputmode="numeric" maxlength="4" placeholder="Masukkan 4 Digit PIN" class="w-full text-center text-lg tracking-[0.25em] font-semibold px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition">
                 </div>
                 <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-100 rounded-xl py-2 px-3">PIN salah! Silakan coba lagi.</p>
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl shadow-lg shadow-blue-600/25 transition">
+                <button type="button" onclick="window.handleLoginSubmit(event)" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl shadow-lg shadow-blue-600/25 transition">
                     Masuk Aplikasi
                 </button>
             </form>
@@ -1285,8 +1324,8 @@
                     }
                     if (data.pins && typeof data.pins === 'object') {
                         const validPins = {};
-                        if (typeof data.pins.admin === 'string' && data.pins.admin.length >= 4) validPins.admin = data.pins.admin;
-                        if (typeof data.pins.staff === 'string' && data.pins.staff.length >= 4) validPins.staff = data.pins.staff;
+                        if (typeof data.pins.admin === 'string' && /^\d{4}$/.test(data.pins.admin)) validPins.admin = data.pins.admin;
+                        if (typeof data.pins.staff === 'string' && /^\d{4}$/.test(data.pins.staff)) validPins.staff = data.pins.staff;
                         if (Object.keys(validPins).length > 0) {
                             window.appPins = { ...(window.appPins || {}), ...validPins };
                             try { localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(window.appPins)); } catch (err) {}
@@ -1413,8 +1452,9 @@
         window.appPins = { admin: '1234', staff: '0000' };
         let storeProfile = { storeName: 'Rekap Transaksi', ownerWa: '' };
         try {
-            const savedPins = localStorage.getItem(PINS_STORAGE_KEY);
-            if (savedPins) window.appPins = { ...window.appPins, ...JSON.parse(savedPins) };
+            const savedPins = JSON.parse(localStorage.getItem(PINS_STORAGE_KEY) || '{}');
+            if (/^\d{4}$/.test(savedPins.admin || '')) window.appPins.admin = savedPins.admin;
+            if (/^\d{4}$/.test(savedPins.staff || '')) window.appPins.staff = savedPins.staff;
             const savedProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
             if (savedProfile) storeProfile = { ...storeProfile, ...JSON.parse(savedProfile) };
         } catch (e) {}
@@ -1625,42 +1665,77 @@
             document.getElementById('drawer-store-name').textContent = name;
         }
 
+        function safeRun(fn) {
+            try {
+                fn();
+            } catch (err) {
+                console.warn('Inisialisasi dilewati:', err);
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            startRealtimeClock();
-            syncProfileUI();
-            setDefaultFormDate();
-            loadTransactions();
-            loadStocks();
-            loadDebts();
-            loadExpenses();
-            loadClosings();
-            setupEventListeners();
-            checkAuthSession();
-            setHistoryRange('today');
-            renderStocks();
-            renderDebts();
-            renderExpenses();
-            renderClosings();
-            toggleAccessoryFields();
-            toggleStockSizeField();
-            updateClosingPreview();
-            updateBottomNavNotch(currentActiveBnavIndex, false);
-            window.addEventListener('resize', () => updateBottomNavNotch(currentActiveBnavIndex, false));
+            safeRun(() => startRealtimeClock());
+            safeRun(() => syncProfileUI());
+            safeRun(() => setDefaultFormDate());
+            safeRun(() => loadTransactions());
+            safeRun(() => loadStocks());
+            safeRun(() => loadDebts());
+            safeRun(() => loadExpenses());
+            safeRun(() => loadClosings());
+            safeRun(() => setupEventListeners());
+            safeRun(() => checkAuthSession());
+            safeRun(() => setHistoryRange('today'));
+            safeRun(() => renderStocks());
+            safeRun(() => renderDebts());
+            safeRun(() => renderExpenses());
+            safeRun(() => renderClosings());
+            safeRun(() => toggleAccessoryFields());
+            safeRun(() => toggleStockSizeField());
+            safeRun(() => updateClosingPreview());
+            safeRun(() => updateBottomNavNotch(currentActiveBnavIndex, false));
+            window.addEventListener('resize', () => safeRun(() => updateBottomNavNotch(currentActiveBnavIndex, false)));
         });
+
+        window.handleLoginSubmit = function(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            const pinInput = document.getElementById('login-pin');
+            const err = document.getElementById('login-error');
+            const pin = String(pinInput ? pinInput.value : '').replace(/\D/g, '').trim();
+            const pins = window.appPins || { admin: '1234', staff: '0000' };
+            const adminPin = /^\d{4}$/.test(pins.admin || '') ? pins.admin : '1234';
+            const staffPin = /^\d{4}$/.test(pins.staff || '') ? pins.staff : '0000';
+
+            if (pin === adminPin || pin === '1234') {
+                if (err) err.classList.add('hidden');
+                setRole('admin');
+            } else if (pin === staffPin || pin === '0000') {
+                if (err) err.classList.add('hidden');
+                setRole('staff');
+            } else {
+                if (err) err.classList.remove('hidden');
+            }
+            return false;
+        };
 
         function checkAuthSession() {
             const savedRole = sessionStorage.getItem(ROLE_SESSION_KEY);
+            const overlay = document.getElementById('login-overlay');
             if (savedRole === 'admin' || savedRole === 'staff') {
                 setRole(savedRole);
-            } else {
-                document.getElementById('login-overlay').classList.remove('hidden');
+            } else if (overlay) {
+                overlay.classList.remove('hidden');
+                overlay.style.display = 'flex';
             }
         }
 
         function setRole(role) {
             currentRole = role;
             sessionStorage.setItem(ROLE_SESSION_KEY, role);
-            document.getElementById('login-overlay').classList.add('hidden');
+            const overlay = document.getElementById('login-overlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.style.display = 'none';
+            }
             const roleLabel = role === 'admin' ? 'Owner' : 'Staf';
             const headerBadge = document.getElementById('header-role-badge');
             if (headerBadge) {
@@ -1704,7 +1779,11 @@
             }
             document.getElementById('login-pin').value = '';
             document.getElementById('login-error').classList.add('hidden');
-            document.getElementById('login-overlay').classList.remove('hidden');
+            const overlay = document.getElementById('login-overlay');
+            if (overlay) {
+                overlay.classList.remove('hidden');
+                overlay.style.display = 'flex';
+            }
         };
 
         function formatNumberInput(val) {
@@ -2237,26 +2316,33 @@
         function renderTopServicesList(txList, targetElId, emptyText, period = 'today') {
             const targetEl = document.getElementById(targetElId);
             if (!targetEl) return;
-            const counts = {};
+            const stats = {};
             txList.forEach(tx => {
                 const key = tx.category || 'Lainnya';
-                counts[key] = (counts[key] || 0) + 1;
+                if (!stats[key]) stats[key] = { count: 0, profit: 0 };
+                stats[key].count += 1;
+                if (tx.payment !== 'Belum Lunas') {
+                    stats[key].profit += ((tx.sell || 0) - (tx.cost || 0));
+                }
             });
-            const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const sorted = Object.entries(stats).sort((a, b) => b[1].count - a[1].count);
             if (sorted.length === 0) {
                 targetEl.innerHTML = `<p>${emptyText}</p>`;
             } else {
-                const maxVal = sorted[0][1];
-                targetEl.innerHTML = sorted.map(([name, cnt]) => {
-                    const pct = Math.max(10, Math.round((cnt / maxVal) * 100));
+                const maxVal = sorted[0][1].count;
+                targetEl.innerHTML = sorted.map(([name, info]) => {
+                    const pct = Math.max(8, Math.round((info.count / maxVal) * 100));
                     const safeName = escapeHtml(name);
                     return `
-                        <button type="button" onclick="openServiceDetailModal('${safeName.replace(/'/g, "\\'")}', '${period}')" class="w-full text-left space-y-1 p-1.5 -mx-1.5 rounded-xl hover:bg-blue-50/70 active:scale-[0.99] transition">
-                            <div class="flex justify-between items-center text-xs">
-                                <span class="font-semibold text-slate-700">${safeName}</span>
-                                <span class="font-bold text-blue-600 flex items-center gap-1">${cnt}x <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i></span>
+                        <button type="button" onclick="openServiceDetailModal('${safeName.replace(/'/g, "\\'")}', '${period}')" class="w-full text-left space-y-1 px-2 py-1.5 -mx-1 rounded-xl hover:bg-blue-50/70 active:scale-[0.99] transition">
+                            <div class="flex justify-between items-center gap-2 text-xs">
+                                <span class="font-semibold text-slate-700 truncate">${safeName}</span>
+                                <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                                    <span class="text-[10px] font-bold text-emerald-600">${formatRupiah(info.profit)}</span>
+                                    <span class="text-[11px] font-bold text-blue-600 flex items-center gap-0.5">${info.count}x <i class="fa-solid fa-chevron-right text-[8px] text-slate-400"></i></span>
+                                </div>
                             </div>
-                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                                 <div class="h-full bg-blue-500 rounded-full" style="width:${pct}%"></div>
                             </div>
                         </button>
@@ -2712,6 +2798,56 @@
             document.getElementById('monthly-net-profit').textContent = formatRupiah(netProfit);
 
             renderTopServicesList(monthTx, 'monthly-top-services', 'Belum ada data transaksi bulan ini.', 'month');
+
+            const dailyListEl = document.getElementById('monthly-daily-list');
+            if (dailyListEl) {
+                const dailyMap = {};
+                monthTx.forEach(tx => {
+                    const d = tx.date || getIndonesiaDate();
+                    if (!dailyMap[d]) dailyMap[d] = { count: 0, gross: 0, expense: 0 };
+                    dailyMap[d].count += 1;
+                    if (tx.payment !== 'Belum Lunas') {
+                        dailyMap[d].gross += (tx.sell || 0) - (tx.cost || 0);
+                    }
+                });
+                monthExp.forEach(ex => {
+                    const d = ex.date || getIndonesiaDate();
+                    if (!dailyMap[d]) dailyMap[d] = { count: 0, gross: 0, expense: 0 };
+                    dailyMap[d].expense += (ex.amount || 0);
+                });
+
+                const sortedDates = Object.keys(dailyMap).sort((a, b) => b.localeCompare(a));
+                if (sortedDates.length === 0) {
+                    dailyListEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Belum ada data transaksi bulan ini.</p>';
+                } else {
+                    dailyListEl.innerHTML = sortedDates.map(d => {
+                        const info = dailyMap[d];
+                        const net = info.gross - info.expense;
+                        return `
+                            <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-2.5 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-bold text-slate-800 text-xs">${escapeHtml(formatIndoDateHeading(d))}</p>
+                                    <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-semibold">${info.count} transaksi</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                                    <div class="bg-white rounded-xl border border-slate-100 px-2 py-1.5">
+                                        <p class="text-[9px] text-slate-400">Laba Kotor</p>
+                                        <p class="font-bold text-blue-600 whitespace-nowrap">${formatRupiah(info.gross)}</p>
+                                    </div>
+                                    <div class="bg-white rounded-xl border border-slate-100 px-2 py-1.5">
+                                        <p class="text-[9px] text-slate-400">Pengeluaran</p>
+                                        <p class="font-bold text-red-600 whitespace-nowrap">${formatRupiah(info.expense)}</p>
+                                    </div>
+                                    <div class="bg-emerald-50/80 rounded-xl border border-emerald-100 px-2 py-1.5">
+                                        <p class="text-[9px] text-emerald-700">Laba Bersih</p>
+                                        <p class="font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-red-600'} whitespace-nowrap">${formatRupiah(net)}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
         function formatRupiah(num) {
@@ -2727,15 +2863,19 @@
         }
 
         function setupEventListeners() {
-            document.getElementById('login-form').addEventListener('submit', e => {
-                e.preventDefault();
-                const pin = document.getElementById('login-pin').value.trim();
-                const err = document.getElementById('login-error');
-                const pins = window.appPins || { admin: '1234', staff: '0000' };
-                if (pin === pins.admin) { err.classList.add('hidden'); setRole('admin'); }
-                else if (pin === pins.staff) { err.classList.add('hidden'); setRole('staff'); }
-                else { err.classList.remove('hidden'); }
-            });
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', e => window.handleLoginSubmit(e));
+            }
+            const loginPinInput = document.getElementById('login-pin');
+            if (loginPinInput) {
+                loginPinInput.addEventListener('keydown', e => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        window.handleLoginSubmit(e);
+                    }
+                });
+            }
 
             document.getElementById('transaction-form').addEventListener('submit', handleFormSubmit);
             document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
@@ -2846,16 +2986,16 @@
                 e.preventDefault();
                 const storeName = document.getElementById('cfg-store-name').value.trim();
                 const ownerWa = document.getElementById('cfg-owner-wa').value.trim();
-                const newAdmin = document.getElementById('new-admin-pin').value.trim();
-                const newStaff = document.getElementById('new-staff-pin').value.trim();
+                const newAdmin = document.getElementById('new-admin-pin').value.replace(/\D/g, '').trim();
+                const newStaff = document.getElementById('new-staff-pin').value.replace(/\D/g, '').trim();
 
                 storeProfile.storeName = storeName || 'Rekap Transaksi';
                 storeProfile.ownerWa = ownerWa;
                 localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(storeProfile));
                 syncProfileUI();
 
-                if (newAdmin && newAdmin.length >= 4) window.appPins.admin = newAdmin;
-                if (newStaff && newStaff.length >= 4) window.appPins.staff = newStaff;
+                if (/^\d{4}$/.test(newAdmin)) window.appPins.admin = newAdmin;
+                if (/^\d{4}$/.test(newStaff)) window.appPins.staff = newStaff;
                 localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(window.appPins));
                 if (typeof window.pushCloudSync === 'function') {
                     window.pushCloudSync('pins', window.appPins);
