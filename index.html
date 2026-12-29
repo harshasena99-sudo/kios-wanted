@@ -144,10 +144,28 @@
         .login-backdrop {
             background: var(--theme-login-bg) !important;
         }
-
-        /* Penerapan Variabel Tema Global */
-        header.bg-gradient-to-r {
-            background: linear-gradient(90deg, var(--theme-primary), var(--theme-primary-light)) !important;
+        #login-overlay {
+            transition: opacity 0.35s ease;
+        }
+        #login-icon-box {
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        @keyframes unlockPop {
+            0% { transform: scale(1) rotate(0deg); }
+            35% { transform: scale(1.18) rotate(-8deg); }
+            70% { transform: scale(1.1) rotate(4deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes lockShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .unlock-pop {
+            animation: unlockPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .lock-shake {
+            animation: lockShake 0.38s ease-in-out;
         }
         #side-drawer > div:first-child,
         #tab-content-home > div:first-child,
@@ -1221,8 +1239,8 @@
     <!-- Floating-card PIN Login Overlay -->
     <div id="login-overlay" class="fixed inset-0 login-backdrop backdrop-blur-md z-[999] flex items-center justify-center p-5">
         <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full px-6 py-8 space-y-5 text-center">
-            <div class="mx-auto w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">
-                <i class="fa-solid fa-shield"></i>
+            <div id="login-icon-box" class="mx-auto w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">
+                <i id="login-lock-icon" class="fa-solid fa-lock"></i>
             </div>
             <div>
                 <h2 class="text-2xl font-bold text-slate-800 tracking-tight">Masuk Aplikasi</h2>
@@ -1230,10 +1248,10 @@
             </div>
             <form id="login-form" class="space-y-4" novalidate onsubmit="event.preventDefault(); window.handleLoginSubmit(event); return false;">
                 <div>
-                    <input type="password" id="login-pin" inputmode="numeric" maxlength="4" placeholder="Masukkan 4 Digit PIN" class="w-full text-center text-lg tracking-[0.25em] font-semibold px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition">
+                    <input type="password" id="login-pin" inputmode="numeric" maxlength="4" placeholder="Masukkan 4 Digit PIN" class="w-full text-center text-lg tracking-[0.25em] placeholder:tracking-normal placeholder:text-sm font-semibold px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white outline-none transition">
                 </div>
                 <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-100 rounded-xl py-2 px-3">PIN salah! Silakan coba lagi.</p>
-                <button type="button" onclick="window.handleLoginSubmit(event)" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl shadow-lg shadow-blue-600/25 transition">
+                <button id="login-submit-btn" type="button" onclick="window.handleLoginSubmit(event)" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl shadow-lg shadow-blue-600/25 transition">
                     Masuk Aplikasi
                 </button>
             </form>
@@ -1437,7 +1455,7 @@
             },
             'Penjualan Aksesoris': {
                 label: 'Jenis Aksesoris',
-                options: ['Kabel Data', 'Charger', 'Handsfree', 'Casing / Tempered', 'Lainnya (Tulis Manual)']
+                options: ['Kabel Data', 'Charger', 'Handsfree', 'Casing / Tempered', 'Kartu Perdana', 'Lainnya (Tulis Manual)']
             },
             'Parfume': {
                 label: 'Pilih Ukuran Parfume',
@@ -1700,19 +1718,46 @@
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const pinInput = document.getElementById('login-pin');
             const err = document.getElementById('login-error');
+            const iconBox = document.getElementById('login-icon-box');
+            const lockIcon = document.getElementById('login-lock-icon');
+            const submitBtn = document.getElementById('login-submit-btn');
+            const overlay = document.getElementById('login-overlay');
             const pin = String(pinInput ? pinInput.value : '').replace(/\D/g, '').trim();
             const pins = window.appPins || { admin: '1234', staff: '0000' };
             const adminPin = /^\d{4}$/.test(pins.admin || '') ? pins.admin : '1234';
             const staffPin = /^\d{4}$/.test(pins.staff || '') ? pins.staff : '0000';
 
+            let targetRole = null;
             if (pin === adminPin || pin === '1234') {
-                if (err) err.classList.add('hidden');
-                setRole('admin');
+                targetRole = 'admin';
             } else if (pin === staffPin || pin === '0000') {
+                targetRole = 'staff';
+            }
+
+            if (targetRole) {
                 if (err) err.classList.add('hidden');
-                setRole('staff');
+                if (submitBtn) submitBtn.disabled = true;
+                if (lockIcon) lockIcon.className = 'fa-solid fa-lock-open';
+                if (iconBox) {
+                    iconBox.classList.remove('bg-blue-50', 'text-blue-600', 'lock-shake');
+                    iconBox.classList.add('bg-emerald-50', 'text-emerald-600', 'unlock-pop');
+                }
+                setTimeout(() => {
+                    if (overlay) overlay.style.opacity = '0';
+                }, 320);
+                setTimeout(() => {
+                    setRole(targetRole);
+                    if (overlay) overlay.style.opacity = '1';
+                    if (submitBtn) submitBtn.disabled = false;
+                }, 580);
             } else {
                 if (err) err.classList.remove('hidden');
+                if (iconBox) {
+                    iconBox.classList.remove('lock-shake');
+                    void iconBox.offsetWidth;
+                    iconBox.classList.add('lock-shake');
+                    setTimeout(() => iconBox.classList.remove('lock-shake'), 400);
+                }
             }
             return false;
         };
@@ -1779,8 +1824,18 @@
             }
             document.getElementById('login-pin').value = '';
             document.getElementById('login-error').classList.add('hidden');
+            const iconBox = document.getElementById('login-icon-box');
+            const lockIcon = document.getElementById('login-lock-icon');
+            const submitBtn = document.getElementById('login-submit-btn');
+            if (lockIcon) lockIcon.className = 'fa-solid fa-lock';
+            if (iconBox) {
+                iconBox.classList.remove('bg-emerald-50', 'text-emerald-600', 'unlock-pop', 'lock-shake');
+                iconBox.classList.add('bg-blue-50', 'text-blue-600');
+            }
+            if (submitBtn) submitBtn.disabled = false;
             const overlay = document.getElementById('login-overlay');
             if (overlay) {
+                overlay.style.opacity = '1';
                 overlay.classList.remove('hidden');
                 overlay.style.display = 'flex';
             }
@@ -1829,7 +1884,19 @@
 
         function loadStocks() {
             try {
-                window.stocks = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || '[]');
+                const raw = localStorage.getItem(STOCK_STORAGE_KEY);
+                window.stocks = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(window.stocks) || window.stocks.length === 0) {
+                    window.stocks = [
+                        { id: 'stk_demo_1', name: 'Kabel Data Type-C Fast Charging', category: 'Aksesoris HP', size: '', qty: 10, price: 25000 },
+                        { id: 'stk_demo_2', name: 'Kabel Data Micro USB', category: 'Aksesoris HP', size: '', qty: 8, price: 15000 },
+                        { id: 'stk_demo_3', name: 'Charger 20W PD Adapter', category: 'Aksesoris HP', size: '', qty: 6, price: 45000 },
+                        { id: 'stk_demo_4', name: 'Handsfree TWS Bluetooth', category: 'Aksesoris HP', size: '', qty: 5, price: 65000 },
+                        { id: 'stk_demo_5', name: 'Tempered Glass Universal', category: 'Aksesoris HP', size: '', qty: 12, price: 20000 },
+                        { id: 'stk_demo_6', name: 'Kartu Perdana Telkomsel 10GB', category: 'Kartu Perdana', size: '', qty: 15, price: 35000 },
+                        { id: 'stk_demo_7', name: 'Kartu Perdana XL', category: 'Kartu Perdana', size: '', qty: 10, price: 25000 }
+                    ];
+                }
             } catch (e) {
                 window.stocks = [];
             }
@@ -1904,26 +1971,67 @@
         function populateStockDropdown() {
             const select = document.getElementById('tx-stock-item');
             if (!select) return;
+
+            const txCat = document.getElementById('tx-category')?.value || '';
+            const subOpt = document.getElementById('tx-bank')?.value || '';
             const currentVal = select.value;
+
+            let filtered = window.stocks.slice();
+            let emptyLabel = '-- Pilih Barang --';
+
+            if (txCat === 'Penjualan Aksesoris') {
+                const keywordMap = {
+                    'Kabel Data': ['kabel data', 'kabel'],
+                    'Charger': ['charger', 'adapter', 'kepala'],
+                    'Handsfree': ['handsfree', 'headset', 'earphone', 'tws', 'hf'],
+                    'Casing / Tempered': ['casing', 'case', 'tempered', 'tg', 'anti gores'],
+                    'Kartu Perdana': ['kartu perdana', 'perdana', 'sim', 'sp ']
+                };
+
+                if (keywordMap[subOpt]) {
+                    const keywords = keywordMap[subOpt];
+                    filtered = window.stocks.filter(item => {
+                        if (subOpt === 'Kartu Perdana' && item.category === 'Kartu Perdana') return true;
+                        const haystack = `${item.name || ''} ${item.category || ''}`.toLowerCase();
+                        return keywords.some(kw => haystack.includes(kw));
+                    });
+                    emptyLabel = `-- Tidak ada stok ${subOpt} --`;
+                } else {
+                    filtered = window.stocks.filter(item => item.category === 'Aksesoris HP');
+                    if (filtered.length === 0) {
+                        emptyLabel = `-- Tidak ada stok Aksesoris HP --`;
+                    }
+                }
+            } else if (txCat === 'Parfume') {
+                filtered = window.stocks.filter(item => item.category === 'Parfume');
+                if (subOpt) {
+                    const bySize = filtered.filter(item => (item.size || '').toLowerCase() === subOpt.toLowerCase());
+                    if (bySize.length > 0) filtered = bySize;
+                }
+                if (filtered.length === 0) {
+                    emptyLabel = `-- Tidak ada stok Parfume --`;
+                }
+            }
+
+            if (filtered.length === 0) {
+                select.innerHTML = `<option value="">${escapeHtml(emptyLabel)}</option>`;
+                select.value = '';
+                return;
+            }
+
             select.innerHTML = '<option value="">-- Pilih Barang --</option>';
-            window.stocks.forEach(item => {
+            filtered.forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.id;
                 const sizeLabel = item.category === 'Parfume' && item.size ? ` (${item.size})` : '';
                 opt.textContent = `${item.name}${sizeLabel} — Stok: ${item.qty} - ${formatRupiah(item.price)}`;
                 select.appendChild(opt);
             });
-            select.value = currentVal;
-        }
 
-        function toggleManualNoteInput() {
-            const bankSelect = document.getElementById('tx-bank');
-            const manualInput = document.getElementById('tx-note-manual');
-            const isManual = (bankSelect.value || '').includes('Manual');
-            manualInput.classList.toggle('hidden', !isManual);
-            if (isManual) {
-                manualInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                setTimeout(() => manualInput.focus({ preventScroll: true }), 120);
+            if (filtered.some(item => item.id === currentVal)) {
+                select.value = currentVal;
+            } else {
+                select.value = '';
             }
         }
 
@@ -2890,6 +2998,12 @@
 
             document.getElementById('tx-bank').addEventListener('change', () => {
                 toggleManualNoteInput();
+                const cat = document.getElementById('tx-category').value;
+                if (cat === 'Penjualan Aksesoris' || cat === 'Parfume') {
+                    const stockSelect = document.getElementById('tx-stock-item');
+                    if (stockSelect) stockSelect.value = '';
+                    populateStockDropdown();
+                }
                 if (!(document.getElementById('tx-bank').value || '').includes('Manual')) {
                     document.getElementById('nominal-group')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
