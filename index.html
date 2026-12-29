@@ -2,13 +2,13 @@
 <html lang="id" data-theme="blue">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Rekap Transaksi — Kios Wanted</title>
     <!-- Meta PWA -->
     <meta name="theme-color" content="#2563eb">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Rekap Transaksi">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -144,6 +144,7 @@
         .login-backdrop {
             background: var(--theme-login-bg) !important;
         }
+        /* Animasi Gembok Layar Kunci */
         #login-overlay {
             transition: opacity 0.35s ease;
         }
@@ -167,15 +168,23 @@
         .lock-shake {
             animation: lockShake 0.38s ease-in-out;
         }
+
+        /* Penerapan Variabel Tema Global dengan Safe-Area Header */
+        header.app-header {
+            background: var(--theme-primary) !important;
+            background-image: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-light) 100%) !important;
+            padding-top: env(safe-area-inset-top, 0px);
+        }
         #side-drawer > div:first-child,
         #tab-content-home > div:first-child,
         #tab-content-history > div:first-child {
-            background: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-light)) !important;
+            background: var(--theme-primary) !important;
+            background-image: linear-gradient(135deg, var(--theme-primary), var(--theme-primary-light)) !important;
         }
         #header-store-name + p,
         #current-clock,
         #drawer-role-text {
-            color: var(--theme-header-text);
+            color: var(--theme-header-text) !important;
         }
         .bnav-label.text-blue-600,
         button.text-blue-600 {
@@ -273,8 +282,8 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-28 sm:pb-0">
 
-    <!-- Sticky Blue Header (WIB Real-time + Sync Dot + Role Badge + Logout) -->
-    <header class="bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-md sticky top-0 z-30">
+    <!-- Sticky Header (Menyatu dengan tema & status bar HP) -->
+    <header class="app-header text-white shadow-md sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-2.5 flex justify-between items-center gap-2">
             <div class="flex items-center gap-2 min-w-0 flex-1">
                 <button id="open-drawer-btn" type="button" onclick="openDrawer()" aria-label="Buka Menu"
@@ -307,7 +316,7 @@
     <!-- Overlay & Side Drawer -->
     <div id="drawer-overlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden" onclick="closeDrawer()"></div>
     <aside id="side-drawer" class="fixed top-0 left-0 h-full w-72 max-w-[85vw] bg-white z-50 shadow-2xl transform -translate-x-full drawer-transition flex flex-col">
-        <div class="bg-blue-600 text-white p-3.5 flex items-center justify-between">
+        <div class="bg-blue-600 text-white p-3.5 flex items-center justify-between" style="padding-top: calc(env(safe-area-inset-top, 0px) + 0.875rem);">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
                     <i class="fa-solid fa-cash-register text-base"></i>
@@ -459,7 +468,7 @@
                         </select>
                     </div>
 
-                    <!-- Sub-opsi Dinamis (Bank / E-Wallet / Provider / PPOB / Ukuran Parfume) -->
+                    <!-- Sub-opsi Dinamis (Bank / E-Wallet / Provider / PPOB / Jenis Aksesoris / Ukuran Parfume) -->
                     <div id="note-group" class="bg-blue-50/70 p-2.5 rounded-xl border border-blue-100 space-y-1.5 scroll-mt-24">
                         <label for="tx-bank" id="tx-suboption-label" class="block text-xs font-medium text-blue-800">Pilih Bank Tujuan</label>
                         <select id="tx-bank" class="w-full px-3 py-2 rounded-lg border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white transition"></select>
@@ -958,7 +967,7 @@
         </section>
     </main>
 
-    <!-- Floating Pill Bottom Navigation Bar dengan Dynamic Moving Curved Notch (5 Kolom - Nyaman) -->
+    <!-- Floating Pill Bottom Navigation Bar dengan Dynamic Moving Curved Notch (5 Kolom) -->
     <nav id="bottom-nav" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1rem)] max-w-md z-50 sm:hidden select-none">
         <div id="bnav-track" class="relative h-[62px] w-full">
             <!-- Latar SVG Floating Pill dengan Cekungan Dinamis yang Mengikuti Menu Aktif -->
@@ -973,7 +982,7 @@
                 />
             </svg>
 
-            <!-- Lingkaran Biru Melayang Bercahaya yang Mengikuti Tab Aktif -->
+            <!-- Lingkaran Melayang Bercahaya yang Mengikuti Tab Aktif -->
             <div id="bnav-active-circle" class="bnav-active-circle pointer-events-none absolute -top-5 left-0 w-[50px] h-[50px] rounded-full bg-gradient-to-br from-blue-600 to-blue-500 shadow-[0_6px_16px_rgba(37,99,235,0.4)] ring-[3px] ring-white/95 z-10"></div>
 
             <!-- Grid 5 Kolom Menu -->
@@ -1236,9 +1245,9 @@
         </div>
     </div>
 
-    <!-- Floating-card PIN Login Overlay -->
+    <!-- Floating-card PIN Login Overlay dengan Ikon Gembok & Animasi -->
     <div id="login-overlay" class="fixed inset-0 login-backdrop backdrop-blur-md z-[999] flex items-center justify-center p-5">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full px-6 py-8 space-y-5 text-center">
+        <div id="login-card" class="bg-white rounded-3xl shadow-2xl max-w-sm w-full px-6 py-8 space-y-5 text-center">
             <div id="login-icon-box" class="mx-auto w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl">
                 <i id="login-lock-icon" class="fa-solid fa-lock"></i>
             </div>
@@ -1379,7 +1388,7 @@
             'navy-emerald': '#0f294a',
             'emerald': '#059669',
             'indigo': '#4f46e5',
-            'dark': '#0f172a'
+            'dark': '#1e293b'
         };
 
         const THEME_LABELS = {
@@ -1403,8 +1412,14 @@
             currentTheme = valid;
             document.documentElement.setAttribute('data-theme', valid);
 
-            const metaTheme = document.querySelector('meta[name="theme-color"]');
-            if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[valid]);
+            // Perbarui meta theme-color agar menyatu dengan status bar perangkat
+            let metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (!metaTheme) {
+                metaTheme = document.createElement('meta');
+                metaTheme.name = 'theme-color';
+                document.head.appendChild(metaTheme);
+            }
+            metaTheme.setAttribute('content', THEME_META_COLORS[valid]);
 
             document.querySelectorAll('#drawer-theme-swatches [data-theme-opt]').forEach(btn => {
                 btn.classList.toggle('theme-swatch-active', btn.dataset.themeOpt === valid);
@@ -1886,6 +1901,7 @@
             try {
                 const raw = localStorage.getItem(STOCK_STORAGE_KEY);
                 window.stocks = raw ? JSON.parse(raw) : [];
+                // Data contoh awal hanya jika localStorage stok masih kosong
                 if (!Array.isArray(window.stocks) || window.stocks.length === 0) {
                     window.stocks = [
                         { id: 'stk_demo_1', name: 'Kabel Data Type-C Fast Charging', category: 'Aksesoris HP', size: '', qty: 10, price: 25000 },
@@ -1985,7 +2001,7 @@
                     'Charger': ['charger', 'adapter', 'kepala'],
                     'Handsfree': ['handsfree', 'headset', 'earphone', 'tws', 'hf'],
                     'Casing / Tempered': ['casing', 'case', 'tempered', 'tg', 'anti gores'],
-                    'Kartu Perdana': ['kartu perdana', 'perdana', 'sim', 'sp ']
+                    'Kartu Perdana': ['kartu perdana', 'perdana', 'kartu']
                 };
 
                 if (keywordMap[subOpt]) {
@@ -1999,7 +2015,7 @@
                 } else {
                     filtered = window.stocks.filter(item => item.category === 'Aksesoris HP');
                     if (filtered.length === 0) {
-                        emptyLabel = `-- Tidak ada stok Aksesoris HP --`;
+                        emptyLabel = '-- Tidak ada stok Aksesoris HP --';
                     }
                 }
             } else if (txCat === 'Parfume') {
@@ -2009,7 +2025,7 @@
                     if (bySize.length > 0) filtered = bySize;
                 }
                 if (filtered.length === 0) {
-                    emptyLabel = `-- Tidak ada stok Parfume --`;
+                    emptyLabel = '-- Tidak ada stok Parfume --';
                 }
             }
 
@@ -2035,6 +2051,17 @@
             }
         }
 
+        function toggleManualNoteInput() {
+            const bankSelect = document.getElementById('tx-bank');
+            const manualInput = document.getElementById('tx-note-manual');
+            const isManual = (bankSelect.value || '').includes('Manual');
+            manualInput.classList.toggle('hidden', !isManual);
+            if (isManual) {
+                manualInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => manualInput.focus({ preventScroll: true }), 120);
+            }
+        }
+
         function toggleAccessoryFields() {
             const cat = document.getElementById('tx-category').value;
             const accBox = document.getElementById('accessory-fields');
@@ -2047,13 +2074,6 @@
                 ewTypeBox.classList.toggle('hidden', cat !== 'Top Up E-Wallet');
             }
 
-            if (cat === 'Penjualan Aksesoris' || cat === 'Parfume') {
-                accBox.classList.remove('hidden');
-                populateStockDropdown();
-            } else {
-                accBox.classList.add('hidden');
-            }
-
             const subConfig = SUB_OPTIONS_MAP[cat];
             if (subConfig) {
                 subLabel.textContent = subConfig.label;
@@ -2062,6 +2082,13 @@
             } else {
                 bankBox.classList.add('hidden');
                 bankSelect.innerHTML = '';
+            }
+
+            if (cat === 'Penjualan Aksesoris' || cat === 'Parfume') {
+                accBox.classList.remove('hidden');
+                populateStockDropdown();
+            } else {
+                accBox.classList.add('hidden');
             }
             toggleManualNoteInput();
         }
@@ -2224,6 +2251,10 @@
                     manualInput.value = rawBank;
                     manualInput.classList.remove('hidden');
                 }
+            }
+
+            if (tx.category === 'Penjualan Aksesoris' || tx.category === 'Parfume') {
+                populateStockDropdown();
             }
 
             if (tx.stockId) {
