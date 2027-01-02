@@ -1493,12 +1493,17 @@
                         if (typeof window.renderClosings === 'function') window.renderClosings();
                     }
                     if (data.pins && typeof data.pins === 'object') {
-                        const validPins = {};
-                        if (typeof data.pins.admin === 'string' && /^\d{4}$/.test(data.pins.admin)) validPins.admin = data.pins.admin;
-                        if (typeof data.pins.staff === 'string' && /^\d{4}$/.test(data.pins.staff)) validPins.staff = data.pins.staff;
-                        if (Object.keys(validPins).length > 0) {
-                            window.appPins = { ...(window.appPins || {}), ...validPins };
-                            try { localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(window.appPins)); } catch (err) {}
+                        const cloudUpdatedAt = Number(data.pins.updatedAt) || 0;
+                        const localUpdatedAt = Number(window.appPins?.updatedAt) || 0;
+                        // Hanya perbarui jika data cloud valid dan tidak lebih lama dari perubahan lokal terakhir
+                        if (cloudUpdatedAt >= localUpdatedAt) {
+                            const validPins = {};
+                            if (typeof data.pins.admin === 'string' && /^\d{4}$/.test(data.pins.admin)) validPins.admin = data.pins.admin;
+                            if (typeof data.pins.staff === 'string' && /^\d{4}$/.test(data.pins.staff)) validPins.staff = data.pins.staff;
+                            if (Object.keys(validPins).length > 0) {
+                                window.appPins = { ...(window.appPins || {}), ...validPins, updatedAt: cloudUpdatedAt };
+                                try { localStorage.setItem('kios_kasir_pins_v1', JSON.stringify(window.appPins)); } catch (err) {}
+                            }
                         }
                     }
                 }, (error) => {
@@ -1647,13 +1652,13 @@
             { id: 'stk_d7', name: 'Kartu Perdana XL Xtra Combo', category: 'Kartu Perdana', size: '', qty: 5, price: 40000 },
             { id: 'stk_d8', name: 'Parfume Baccarat Rouge', category: 'Parfume', size: 'Besar', qty: 4, price: 55000 }
         ];
-
-        window.appPins = { admin: '1234', staff: '0000' };
+        window.appPins = { admin: '1234', staff: '0000', updatedAt: 0 };
         let storeProfile = { storeName: 'Rekap Transaksi', ownerWa: '' };
         try {
             const savedPins = JSON.parse(localStorage.getItem(PINS_STORAGE_KEY) || '{}');
             if (/^\d{4}$/.test(savedPins.admin || '')) window.appPins.admin = savedPins.admin;
             if (/^\d{4}$/.test(savedPins.staff || '')) window.appPins.staff = savedPins.staff;
+            if (Number(savedPins.updatedAt) > 0) window.appPins.updatedAt = Number(savedPins.updatedAt);
             const savedProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
             if (savedProfile) storeProfile = { ...storeProfile, ...JSON.parse(savedProfile) };
         } catch (e) {}
@@ -1976,9 +1981,9 @@
             const staffPin = /^\d{4}$/.test(pins.staff || '') ? pins.staff : '0000';
 
             let targetRole = null;
-            if (pin === adminPin || pin === '1234') {
+            if (pin === adminPin) {
                 targetRole = 'admin';
-            } else if (pin === staffPin || pin === '0000') {
+            } else if (pin === staffPin) {
                 targetRole = 'staff';
             }
 
@@ -3367,25 +3372,47 @@
                 e.preventDefault();
                 const storeName = document.getElementById('cfg-store-name').value.trim();
                 const ownerWa = document.getElementById('cfg-owner-wa').value.trim();
-                const newAdmin = document.getElementById('new-admin-pin').value.replace(/\D/g, '').trim();
-                const newStaff = document.getElementById('new-staff-pin').value.replace(/\D/g, '').trim();
+                const newAdminRaw = document.getElementById('new-admin-pin').value.trim();
+                const newStaffRaw = document.getElementById('new-staff-pin').value.trim();
+                const newAdmin = newAdminRaw.replace(/\D/g, '');
+                const newStaff = newStaffRaw.replace(/\D/g, '');
+
+                if (newAdminRaw && !/^\d{4}$/.test(newAdmin)) {
+                    showToast('PIN Utama harus 4 digit angka!', true);
+                    return;
+                }
+                if (newStaffRaw && !/^\d{4}$/.test(newStaff)) {
+                    showToast('PIN Staff harus 4 digit angka!', true);
+                    return;
+                }
 
                 storeProfile.storeName = storeName || 'Rekap Transaksi';
                 storeProfile.ownerWa = ownerWa;
                 localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(storeProfile));
                 syncProfileUI();
 
-                if (/^\d{4}$/.test(newAdmin)) window.appPins.admin = newAdmin;
-                if (/^\d{4}$/.test(newStaff)) window.appPins.staff = newStaff;
-                localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(window.appPins));
-                if (typeof window.pushCloudSync === 'function') {
-                    window.pushCloudSync('pins', window.appPins);
+                let pinChanged = false;
+                if (/^\d{4}$/.test(newAdmin)) {
+                    window.appPins.admin = newAdmin;
+                    pinChanged = true;
+                }
+                if (/^\d{4}$/.test(newStaff)) {
+                    window.appPins.staff = newStaff;
+                    pinChanged = true;
+                }
+
+                if (pinChanged) {
+                    window.appPins.updatedAt = Date.now();
+                    try { localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(window.appPins)); } catch (err) {}
+                    if (typeof window.pushCloudSync === 'function') {
+                        window.pushCloudSync('pins', window.appPins);
+                    }
                 }
 
                 document.getElementById('new-admin-pin').value = '';
                 document.getElementById('new-staff-pin').value = '';
                 closeSettingsModal();
-                showToast('Pengaturan berhasil disimpan!');
+                showToast(pinChanged ? 'Profil & PIN baru berhasil disimpan!' : 'Pengaturan berhasil disimpan!');
             });
 
             document.getElementById('restore-file-input').addEventListener('change', e => {
